@@ -1,10 +1,14 @@
 {% assign w = include.work %}
-{% case w.kind %}{% when '프로젝트' %}{% assign k = 'p' %}{% when '작품' %}{% assign k = 'w' %}{% else %}{% assign k = 'd' %}{% endcase %}
+{% if w.series %}{% assign k = 'ep' %}{% else %}{% case w.kind %}{% when '프로젝트' %}{% assign k = 'p' %}{% when '작품' %}{% assign k = 'w' %}{% else %}{% assign k = 'd' %}{% endcase %}{% endif %}
+{% if w.series %}
+{% assign en = w.ep | plus: 0 %}
+{% if en < 10 %}{% assign el = en | prepend: '0' %}{% else %}{% assign el = en %}{% endif %}
+{% endif %}
 <li class="rec rec-{{ k }}" data-kind="{{ w.kind }}">
   <a class="rec-link" href="{{ w.url | relative_url }}">
-    {% if w.image %}<span class="rec-fig"><img src="{{ w.image | relative_url }}" alt="{{ w.title }}" loading="lazy" width="1200" height="1000"></span>{% endif %}
+    {% if w.image %}<span class="rec-fig"><img src="{{ w.image | relative_url }}" alt="{{ w.title }}" loading="lazy" width="1600" height="900"></span>{% endif %}
     <span class="rec-text">
-      <span class="rec-meta"><time datetime="{{ w.date | date: '%Y-%m-%d' }}">{{ w.date | date: '%Y.%m.%d' }}</time><span>{{ w.kind }}</span>{% if w.example %}<span>예시</span>{% endif %}</span>
+      <span class="rec-meta"><time datetime="{{ w.date | date: '%Y-%m-%d' }}">{{ w.date | date: '%Y.%m.%d' }}</time>{% if w.series %}<span>{{ w.series }} {{ el }}</span>{% else %}<span>{{ w.kind }}</span>{% endif %}{% if w.example %}<span>예시</span>{% endif %}</span>
       <span class="rec-title">{{ w.title }}</span>
       {% if w.summary %}<span class="rec-sum">{{ w.summary }}</span>{% endif %}
     </span>

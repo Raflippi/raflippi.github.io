@@ -1,10 +1,28 @@
 ---
 layout: default
 ---
+{% if page.series %}
+{% assign epn = page.ep | plus: 0 %}
+{% if epn < 10 %}{% assign ep_label = epn | prepend: '0' %}{% else %}{% assign ep_label = epn %}{% endif %}
+{% assign _eps = site.works | where: "series", page.series | sort: "ep" %}
+{% assign prev_ep = nil %}
+{% assign next_ep = nil %}
+{% assign _found = false %}
+{% for e in _eps %}
+  {% if e.url == page.url %}
+    {% assign _found = true %}
+  {% elsif _found %}
+    {% assign next_ep = e %}
+    {% break %}
+  {% else %}
+    {% assign prev_ep = e %}
+  {% endif %}
+{% endfor %}
+{% endif %}
 <article class="frame g6 page{% if page.process %} page-wide is-process{% endif %}{% if page.sequence %} is-seq{% endif %}">
   <p class="rail-note">
     {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% endif %}
-    {% if page.kind %}<a href="{{ '/기록/' | relative_url }}#kind-{{ page.kind }}">{{ page.kind }}</a>{% endif %}
+    {% if page.series %}<a href="{{ '/낙서가-건축이-되다/' | relative_url }}">{{ page.series }} {{ ep_label }}</a>{% elsif page.kind %}<a href="{{ '/기록/' | relative_url }}#kind-{{ page.kind }}">{{ page.kind }}</a>{% endif %}
     {% if page.example %}<span>예시</span>{% endif %}
   </p>
   <header class="page-head"><h1>{{ page.title }}</h1></header>
@@ -13,7 +31,7 @@ layout: default
   {% assign n = page.sequence.count %}
   {% assign last = n | minus: 1 %}
   <div class="prose seq-intro">{{ content }}</div>
-  <section class="seq" style="--n: {{ n }}" data-count="{{ n }}" data-model-from="{{ page.sequence.model_from }}" data-render-from="{{ page.sequence.render_from }}" aria-label="{{ page.title }} 순서">
+  <section class="seq" style="--n: {{ n }}; --seq-ratio: {{ page.sequence.ratio | default: '1400 / 1120' }}; --seq-w: {{ page.sequence.w | default: '1.25' }}" data-count="{{ n }}" data-model-from="{{ page.sequence.model_from }}" data-render-from="{{ page.sequence.render_from }}" aria-label="{{ page.title }} 순서">
     <div class="seq-track">
       <div class="seq-stage">
         <p class="seq-counter no" aria-hidden="true"><span class="seq-now">{{ n }}</span>/{{ n }}</p>
@@ -23,7 +41,7 @@ layout: default
           {% assign kind = 'sketch' %}
           {% if page.sequence.model_from and i >= page.sequence.model_from %}{% assign kind = 'model' %}{% endif %}
           {% if page.sequence.render_from and i >= page.sequence.render_from %}{% assign kind = 'render' %}{% endif %}
-          <img class="seq-frame" data-kind="{{ kind }}"{% if page.sequence.soft and i == page.sequence.soft %} data-cut="soft"{% endif %}{% if kind == 'render' and i == page.sequence.render_from %} data-arrive="real"{% endif %} src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="" width="1400" decoding="async">
+          <img class="seq-frame" data-kind="{{ kind }}"{% if page.sequence.soft and i == page.sequence.soft %} data-cut="soft"{% endif %}{% if page.sequence.harden and i == page.sequence.harden %} data-arrive="harden"{% endif %}{% if kind == 'render' and i == page.sequence.render_from %} data-arrive="real"{% endif %} src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="" width="1400" decoding="async">
           {% endfor %}
         </div>
         <div class="seq-progress" aria-hidden="true">
@@ -92,5 +110,18 @@ layout: default
     <div class="prose">{{ content }}</div>
   {% endif %}
 
+  {% if page.series %}
+  <nav class="seq-nav" aria-label="연재">
+    {% if prev_ep %}
+    {% assign pn = prev_ep.ep | plus: 0 %}{% if pn < 10 %}{% assign pl = pn | prepend: '0' %}{% else %}{% assign pl = pn %}{% endif %}
+    <a class="seq-nav-prev" href="{{ prev_ep.url | relative_url }}">{{ pl }} · {{ prev_ep.title }}</a>
+    {% else %}<span class="seq-nav-prev"></span>{% endif %}
+    <a class="seq-nav-index" href="{{ '/낙서가-건축이-되다/' | relative_url }}">연재 목록</a>
+    {% if next_ep %}
+    {% assign nn2 = next_ep.ep | plus: 0 %}{% if nn2 < 10 %}{% assign nl = nn2 | prepend: '0' %}{% else %}{% assign nl = nn2 %}{% endif %}
+    <a class="seq-nav-next" href="{{ next_ep.url | relative_url }}">{{ nl }} · {{ next_ep.title }}</a>
+    {% else %}<span class="seq-nav-next"></span>{% endif %}
+  </nav>
+  {% endif %}
   <p class="back"><a href="{{ '/기록/' | relative_url }}">기록 목록으로</a></p>
 </article>

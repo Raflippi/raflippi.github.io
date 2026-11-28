@@ -24,8 +24,13 @@ body_class: is-home
     <div class="col-main entrance">
       <h1 class="name">{{ site.title }}</h1>
       <p class="lede">프로젝트·드로잉·작품과, 날짜별로 남긴 글을 한곳에 모읍니다.</p>
-      {% assign feat = site.works | where: "featured", true | sort: "date" | last %}
-      {% if feat %}<p class="feature"><time datetime="{{ feat.date | date: '%Y-%m-%d' }}">{{ feat.date | date: '%Y.%m.%d' }}</time><a href="{{ feat.url | relative_url }}">{{ feat.title }}</a></p>{% endif %}
+      {% assign series_eps = site.works | where: "series", "낙서가 건축이 되다" | sort: "ep" %}
+      {% assign latest_ep = series_eps | last %}
+      {% if latest_ep %}
+      {% assign len = latest_ep.ep | plus: 0 %}
+      {% if len < 10 %}{% assign lel = len | prepend: '0' %}{% else %}{% assign lel = len %}{% endif %}
+      <p class="feature"><time datetime="{{ latest_ep.date | date: '%Y-%m-%d' }}">{{ latest_ep.date | date: '%Y.%m.%d' }}</time><a href="{{ '/낙서가-건축이-되다/' | relative_url }}">낙서가 건축이 되다</a><span class="feature-ep"><span class="no">{{ lel }}</span> · <a href="{{ latest_ep.url | relative_url }}">{{ latest_ep.title }}</a></span></p>
+      {% endif %}
     </div>
   </div>
 </section>

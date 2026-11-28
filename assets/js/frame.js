@@ -159,10 +159,8 @@
         if (nowEl) nowEl.textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1);
         ticks.forEach(function (t, j) { t.classList.toggle('is-on', j <= idx); });
       }
-      var firstModel = 0;
-      for (k = 0; k < count; k++) if (kinds[k] === 'model') { firstModel = k; break; }
       var nextMode = kinds[best] || 'sketch';
-      if (nextMode === 'model' && best === firstModel) nextMode = 'sketch';
+      if (nextMode === 'model' && frames[best].getAttribute('data-arrive') === 'harden') nextMode = 'sketch';
       if (nextMode !== mode) {
         mode = nextMode;
         seq.classList.toggle('is-model', mode === 'model');
