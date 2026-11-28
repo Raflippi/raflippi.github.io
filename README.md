@@ -54,7 +54,7 @@ kind: 프로젝트
 ```yaml
 sequence:
   dir: /assets/img/sketch   # 01.webp, 02.webp ... 순서대로 번호를 붙인 이미지 폴더
-  count: 10                 # 장 수
+  count: 19                 # 장 수
   alt: 이미지 전체를 설명하는 한 문장
 ```
 

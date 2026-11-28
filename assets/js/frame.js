@@ -61,8 +61,10 @@
     window.addEventListener('hashchange', fromHash);
   }
 
-  // 스케치 순서: 스크롤 진행도에 따라 장들이 겹쳐 쌓입니다.
-  // 앞 장의 선이 그대로 남은 채 위 장이 서서히 드러나므로 선이 쌓여 가는 것처럼 보입니다.
+  // 스케치 순서: 스크롤 진행도에 따라 장이 바뀝니다.
+  // 앞부분(선이 쌓이는 드로잉)은 아래 장을 남긴 채 위 장이 드러납니다.
+  // 모형과 렌더는 서로 다른 그림이므로 교차로 바꿉니다.
+  // 위에서 입체로 시점이 바뀌는 장은 짧게 비운 뒤 들어옵니다(부드러운 전환).
   var seq = document.querySelector('.seq');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (seq && !still) {
@@ -74,34 +76,100 @@
     var fill = seq.querySelector('.seq-fill');
     var ticks = Array.prototype.slice.call(seq.querySelectorAll('.seq-ticks b'));
     var nowEl = seq.querySelector('.seq-now');
-    var shown = -1, target = 0, current = 0, ticking = false, looping = false;
+    var kinds = frames.map(function (f) { return f.getAttribute('data-kind') || 'sketch'; });
+    var weights = [0];
+    var i, step;
+    for (i = 1; i < count; i++) {
+      step = 1;
+      if (frames[i].getAttribute('data-cut') === 'soft') step = 1.75;
+      else if (frames[i].getAttribute('data-arrive') === 'real') step = 1.45;
+      else if (kinds[i] === 'model' && kinds[i - 1] === 'sketch') step = 1.3;
+      else if (kinds[i] === 'render') step = 1.2;
+      weights[i] = step;
+    }
+    var hold = 2.2;
+    var sum = 0;
+    for (i = 1; i < count; i++) sum += weights[i];
+    var total = sum + hold;
+    var starts = [0];
+    for (i = 1; i < count; i++) starts[i] = starts[i - 1] + weights[i];
+    spacer.style.height = 'calc(' + (total * 58) + 'vh)';
+
+    var shown = -1, mode = '', target = 0, current = 0, ticking = false, looping = false;
     var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
     var ease = function (x) { return x * x * (3 - 2 * x); };
+
     seq.classList.add('is-live');
 
     var readTarget = function () {
       var run = spacer.offsetHeight;
       if (!run) { target = 1; return; }
       var top = parseFloat(getComputedStyle(stage).top) || 0;
-      var raw = clamp((top - track.getBoundingClientRect().top) / run);
-      target = clamp(raw / 0.94); // 끝의 6%는 마지막 장을 그대로 둡니다
+      target = clamp((top - track.getBoundingClientRect().top) / run);
     };
+
     var paint = function (p) {
-      var v = p * (count - 1), opac = [];
-      for (var i = 0; i < count; i++) opac[i] = i === 0 ? 1 : ease(clamp((clamp(v - (i - 1)) - 0.2) / 0.6));
-      for (var j = 0; j < count; j++) {
-        var covered = j < count - 1 && opac[j + 1] >= 1;
-        frames[j].style.opacity = opac[j].toFixed(3);
-        frames[j].style.visibility = covered ? 'hidden' : 'visible';
+      var pos = p * total;
+      var opac = new Array(count);
+      var k, kCur = 0;
+      for (k = 0; k < count; k++) opac[k] = 0;
+      for (k = 1; k < count; k++) if (pos >= starts[k - 1]) kCur = k;
+
+      if (pos >= starts[count - 1] || kCur === 0) {
+        opac[kCur === 0 ? 0 : count - 1] = 1;
+      } else {
+        var t = clamp((pos - starts[kCur - 1]) / weights[kCur]);
+        var cut = frames[kCur].getAttribute('data-cut') === 'soft';
+        var acc = kinds[kCur] === 'sketch' && kinds[kCur - 1] === 'sketch';
+        var aIn, aOut;
+        if (cut) {
+          // 앞 장은 먼저 사라지고, 잠깐 종이만 보인 뒤 다음 장이 들어옵니다.
+          aOut = 1 - ease(clamp(t / 0.42));
+          aIn = ease(clamp((t - 0.52) / 0.42));
+        } else if (acc) {
+          aOut = 1;
+          aIn = ease(clamp((t - 0.18) / 0.62));
+        } else {
+          aOut = 1 - ease(clamp((t - 0.12) / 0.72));
+          aIn = ease(clamp((t - 0.16) / 0.72));
+        }
+        opac[kCur - 1] = aOut;
+        opac[kCur] = aIn;
+        if (acc || (kinds[kCur] === 'model' && kinds[kCur - 1] === 'sketch')) {
+          for (k = 0; k < kCur - 1; k++) opac[k] = 1;
+        }
+      }
+
+      var best = 0, bestV = -1;
+      for (k = 0; k < count; k++) {
+        var covered = k < count - 1 && opac[k + 1] >= 0.995;
+        frames[k].style.opacity = opac[k].toFixed(3);
+        frames[k].style.visibility = (opac[k] < 0.008 || covered) ? 'hidden' : 'visible';
+        if (opac[k] > bestV) { bestV = opac[k]; best = k; }
       }
       fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      var idx = Math.min(count - 1, Math.round(v));
+      var idx;
+      if (pos >= starts[count - 1]) idx = count - 1;
+      else {
+        idx = 0;
+        for (k = 1; k < count; k++) if (pos >= starts[k] - weights[k] * 0.5) idx = k;
+      }
       if (idx !== shown) {
         shown = idx;
         if (nowEl) nowEl.textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-        ticks.forEach(function (t, k) { t.classList.toggle('is-on', k <= idx); });
+        ticks.forEach(function (t, j) { t.classList.toggle('is-on', j <= idx); });
+      }
+      var firstModel = 0;
+      for (k = 0; k < count; k++) if (kinds[k] === 'model') { firstModel = k; break; }
+      var nextMode = kinds[best] || 'sketch';
+      if (nextMode === 'model' && best === firstModel) nextMode = 'sketch';
+      if (nextMode !== mode) {
+        mode = nextMode;
+        seq.classList.toggle('is-model', mode === 'model');
+        seq.classList.toggle('is-render', mode === 'render');
       }
     };
+
     var loop = function () {
       var d = target - current;
       if (Math.abs(d) < 0.0004) { current = target; paint(current); looping = false; return; }

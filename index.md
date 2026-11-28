@@ -4,7 +4,9 @@ title: 홈
 permalink: /
 body_class: is-home
 ---
-{% assign recent_works = site.works | sort: "date" | reverse %}
+{% assign works_real = site.works | where_exp: "w", "w.example != true" | sort: "date" | reverse %}
+{% assign works_ex = site.works | where: "example", true | sort: "date" | reverse %}
+{% assign recent_works = works_real | concat: works_ex %}
 <div class="ruler" aria-hidden="true">
   <div class="frame"><div class="g6"><div class="ruler-col">
     <div class="ruler-body" id="ruler">

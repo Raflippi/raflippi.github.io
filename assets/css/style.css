@@ -363,9 +363,11 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-column: 2 / span 4;
   position: relative;
   aspect-ratio: 1400 / 1120;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--rule);
   overflow: hidden;
+  justify-self: stretch;
+  transition: aspect-ratio 0.7s ease, background-color 0.7s ease, border-color 0.7s ease;
 }
 .seq-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .seq:not(.is-live) .seq-frame:not(:last-of-type) { display: none; }
@@ -400,9 +402,27 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .seq-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .seq-grid li { grid-column: span 2; padding: 0 16px 24px 0; }
 .seq-grid figure { margin: 0; }
-.seq-grid img { width: 100%; background: #fff; border: 1px solid var(--rule); }
+.seq-grid img { width: 100%; background: var(--paper); border: 1px solid var(--rule); }
+.seq-grid li[data-kind="render"] img { background: #1c1b19; }
 .seq-grid figcaption { padding-top: 8px; color: var(--muted); }
 .is-seq .seq-all-h, .is-seq .seq-grid { grid-column: 1 / -1; }
+
+/* 모형: 회색 배경을 자르지 않고, 종이색 무대 안에 그대로 담습니다. */
+.seq.is-live.is-model .seq-view {
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+}
+
+/* 렌더: 무대를 조금 넓히고, 어두운 바탕 위에 사진이 빛나게 둡니다. */
+.seq.is-live.is-render .seq-view {
+  grid-column: 2 / -1;
+  aspect-ratio: 1936 / 1072;
+  width: min(100%, calc((100svh - var(--head) - 72px) * 1.806));
+  background: #1c1b19;
+  border-color: rgba(28, 27, 25, 0.45);
+}
+.seq.is-live.is-render .seq-progress { grid-column: 2 / -1; }
+.seq.is-live.is-render .seq-counter { color: var(--muted); }
 
 @media (max-width: 768px) {
   .is-seq .seq { margin-top: 16px; }
@@ -415,9 +435,12 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .seq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seq-grid li { grid-column: span 1; padding-right: 8px; }
   .seq-grid li:nth-child(even) { padding-right: 0; padding-left: 8px; }
+  .seq.is-live.is-render .seq-view { grid-column: 1; width: 100%; }
+  .seq.is-live.is-render .seq-progress { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .seq.is-live .seq-frame { will-change: auto; }
+  .seq-view { transition: none; }
 }
 
 /* 홈 현관: 가장 최근 기록으로 가는 한 줄 */

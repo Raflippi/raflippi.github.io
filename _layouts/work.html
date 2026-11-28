@@ -13,13 +13,18 @@ layout: default
   {% assign n = page.sequence.count %}
   {% assign last = n | minus: 1 %}
   <div class="prose seq-intro">{{ content }}</div>
-  <section class="seq" style="--n: {{ n }}" data-count="{{ n }}" aria-label="{{ page.title }} 스케치 순서">
+  <section class="seq" style="--n: {{ n }}" data-count="{{ n }}" data-model-from="{{ page.sequence.model_from }}" data-render-from="{{ page.sequence.render_from }}" aria-label="{{ page.title }} 순서">
     <div class="seq-track">
       <div class="seq-stage">
         <p class="seq-counter no" aria-hidden="true"><span class="seq-now">{{ n }}</span>/{{ n }}</p>
         <div class="seq-view" role="img" aria-label="{{ page.sequence.alt }}">
-          {% for i in (1..n) %}{% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
-          <img class="seq-frame" src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="" width="1400" height="1120" decoding="async">{% endfor %}
+          {% for i in (1..n) %}
+          {% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
+          {% assign kind = 'sketch' %}
+          {% if page.sequence.model_from and i >= page.sequence.model_from %}{% assign kind = 'model' %}{% endif %}
+          {% if page.sequence.render_from and i >= page.sequence.render_from %}{% assign kind = 'render' %}{% endif %}
+          <img class="seq-frame" data-kind="{{ kind }}"{% if page.sequence.soft and i == page.sequence.soft %} data-cut="soft"{% endif %}{% if kind == 'render' and i == page.sequence.render_from %} data-arrive="real"{% endif %} src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="" width="1400" decoding="async">
+          {% endfor %}
         </div>
         <div class="seq-progress" aria-hidden="true">
           <span class="seq-line"><i class="seq-fill"></i></span>
@@ -31,8 +36,12 @@ layout: default
     <div class="seq-all">
       <p class="seq-all-h rail-note">전체</p>
       <ul class="seq-grid">
-        {% for i in (1..n) %}{% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
-        <li><figure><img src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="스케치 {{ nn }}/{{ n }}" width="1400" height="1120" loading="lazy"><figcaption class="no">{{ nn }}/{{ n }}</figcaption></figure></li>
+        {% for i in (1..n) %}
+        {% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
+        {% assign kind = 'sketch' %}
+        {% if page.sequence.model_from and i >= page.sequence.model_from %}{% assign kind = 'model' %}{% endif %}
+        {% if page.sequence.render_from and i >= page.sequence.render_from %}{% assign kind = 'render' %}{% endif %}
+        <li data-kind="{{ kind }}"><figure><img src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="{{ nn }}/{{ n }}" width="1400" loading="lazy"><figcaption class="no">{{ nn }}/{{ n }}</figcaption></figure></li>
         {% endfor %}
       </ul>
     </div>

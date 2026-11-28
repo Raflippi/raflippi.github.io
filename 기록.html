@@ -5,7 +5,9 @@ permalink: /기록/
 code: "02"
 wide: true
 ---
-{% assign works = site.works | sort: "date" | reverse %}
+{% assign works_real = site.works | where_exp: "w", "w.example != true" | sort: "date" | reverse %}
+{% assign works_ex = site.works | where: "example", true | sort: "date" | reverse %}
+{% assign works = works_real | concat: works_ex %}
 <div class="intro">
   <p>프로젝트와 드로잉, 작품을 날짜순으로 모아 둡니다. 칸의 폭이 종류를 말합니다. 프로젝트는 네 칸, 작품은 세 칸, 드로잉은 두 칸을 씁니다. 비어 있는 칸은 비워 둔 칸입니다.</p>
   <nav class="filter" aria-label="종류">
