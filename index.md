@@ -7,14 +7,13 @@ body_class: is-home
 {% assign works_real = site.works | where_exp: "w", "w.example != true" | sort: "date" | reverse %}
 {% assign works_ex = site.works | where: "example", true | sort: "date" | reverse %}
 {% assign recent_works = works_real | concat: works_ex %}
-<div class="ruler" aria-hidden="true">
+<div class="ruler" role="img" aria-label="시간선 {{ site.time | date: '%Y' }}">
   <div class="frame"><div class="g6"><div class="ruler-col">
-    <div class="ruler-body" id="ruler">
-      <span class="ticks"></span><span class="axis"></span>
+    <div class="ruler-body" id="ruler" style="--now: 0.80">
+      <span class="axis"></span>
+      <span class="ticks" id="ruler-ticks"></span>
       <span class="mark" id="ruler-mark"></span>
-      <span class="lvl" style="top:0">+6400</span>
-      <span class="lvl" style="top:50%">+3200</span>
-      <span class="lvl" style="top:100%">+0</span>
+      <span class="lvl now">{{ site.time | date: '%Y' }}</span>
     </div>
   </div></div></div>
 </div>

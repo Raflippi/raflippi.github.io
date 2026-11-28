@@ -168,18 +168,49 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .floor-head a { font-size: 13px; color: var(--muted); }
 .floor-1 .col-main, .floor-2 .col-main { padding-top: 0; }
 
-/* 레벨 눈금자: 왼쪽 한 칸(비워 둔 칸)에 얇게 */
-.ruler { position: fixed; z-index: 2; top: calc(var(--head) + 40px); left: 0; right: 0; height: 0; pointer-events: none; }
-.ruler .frame { padding: 0 var(--pad); }
-.ruler-col { grid-column: 1; position: relative; height: 256px; }
-.ruler-body { position: absolute; top: 0; bottom: 0; right: 0; width: 100%; }
-.ruler .axis { position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: var(--line); }
-.ruler .ticks { position: absolute; top: 0; right: 1px; width: 8px; height: 257px; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 16px); }
-.ruler .lvl { position: absolute; right: 24px; transform: translateY(-50%); color: var(--muted); }
-.ruler .lvl::after { content: ""; position: absolute; right: -16px; top: 50%; width: 16px; height: 1px; background: var(--ink); }
-.ruler .mark { position: absolute; right: -3px; top: 100%; width: 7px; height: 7px; background: var(--ink); transform: translateY(-50%); transition: top .2s ease-out; }
-.ruler[data-level="3200"] .mark { top: 50%; }
-.ruler[data-level="6400"] .mark { top: 0; }
+/* 시간선: 아득히 이어지는 선의 한 점에, 지금이 있습니다. */
+.ruler { position: fixed; z-index: 2; top: 0; left: 0; right: 0; height: 100vh; height: 100svh; pointer-events: none; }
+.ruler .frame, .ruler .g6 { height: 100%; }
+.ruler-col { grid-column: 1; position: relative; height: 100%; }
+.ruler-body {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 90%, transparent 100%);
+}
+.ruler .axis {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--axis), var(--line) 72%, var(--ink) 86%, var(--line) 93%, transparent);
+}
+.ruler .ticks { position: absolute; top: 0; bottom: 0; right: 1px; width: 12px; }
+.ruler .ticks i {
+  position: absolute;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+.ruler .mark {
+  position: absolute;
+  right: 0;
+  top: calc(var(--now, 0.80) * 100%);
+  width: 9px;
+  height: 9px;
+  transform: translate(50%, -50%);
+}
+.ruler .mark::before,
+.ruler .mark::after { content: ""; position: absolute; background: var(--ink); }
+.ruler .mark::before { left: 0; right: 0; top: 50%; height: 1px; transform: translateY(-50%); }
+.ruler .mark::after { top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+.ruler .lvl.now {
+  position: absolute;
+  right: 20px;
+  top: calc(var(--now, 0.80) * 100%);
+  transform: translateY(-50%);
+  color: var(--ink);
+}
 
 /* ── 바닥 ── */
 .site-footer { margin-top: 0; padding-top: 0; position: relative; z-index: 1; }
@@ -235,7 +266,15 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .name, .lede { padding-left: 0; padding-right: 0; }
   .name { font-size: 48px; line-height: 56px; }
   .floor-head { padding-left: 0; padding-right: 0; }
-  .ruler { display: none; }
+  .ruler { display: block; }
+  .ruler .frame { padding-left: 0; }
+  .ruler-col { grid-column: 1 / -1; }
+  .ruler-body { left: 8px; right: auto; width: 48px; }
+  .ruler .axis { left: 0; right: auto; }
+  .ruler .ticks { left: 0; right: auto; width: 6px; transform: translateX(-100%); }
+  .ruler .ticks i { right: auto; left: 0; }
+  .ruler .mark { right: auto; left: 0; }
+  .ruler .lvl.now { right: auto; left: 10px; }
   .foot-note { grid-column: 1 / -1; padding: 8px 0 0; }
   .foot-grid .rail-note { grid-column: 1 / -1; }
 }

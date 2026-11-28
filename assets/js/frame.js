@@ -1,16 +1,25 @@
 (function () {
-  // 홈: 눈금자의 표식이 지금 있는 층(+0 / +3200 / +6400)으로 옮겨 갑니다.
-  var ruler = document.querySelector('.ruler');
-  var floors = Array.prototype.slice.call(document.querySelectorAll('.floor[data-level]'));
-  if (ruler && floors.length) {
-    var update = function () {
-      var line = window.innerHeight * 0.5, level = floors[0].getAttribute('data-level');
-      floors.forEach(function (f) { if (f.getBoundingClientRect().top <= line) level = f.getAttribute('data-level'); });
-      ruler.setAttribute('data-level', level);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+  // 홈 시간선: 먼 과거는 촘촘하고 흐릿하게, 지금(2026)만 또렷한 한 점으로 남깁니다.
+  var ruler = document.querySelector('.ruler-body');
+  if (ruler) {
+    var ticksEl = ruler.querySelector('.ticks');
+    var now = parseFloat(getComputedStyle(ruler).getPropertyValue('--now')) || 0.80;
+    if (ticksEl) {
+      var html = '', n = 72, i, u, y, w, op;
+      for (i = 0; i < n; i++) {
+        u = i / (n - 1);
+        y = Math.pow(u, 1.7) * now;
+        op = 0.10 + 0.42 * Math.pow(u, 1.25);
+        w = 3 + Math.round(6 * Math.pow(u, 2.2));
+        html += '<i style="top:' + (y * 100).toFixed(3) + '%;width:' + w + 'px;opacity:' + op.toFixed(3) + '"></i>';
+      }
+      for (i = 1; i <= 7; i++) {
+        y = now + (1 - now) * (i / 9);
+        op = Math.max(0.04, 0.22 - i * 0.028);
+        html += '<i style="top:' + (y * 100).toFixed(3) + '%;width:4px;opacity:' + op.toFixed(3) + '"></i>';
+      }
+      ticksEl.innerHTML = html;
+    }
   }
   // 기록: 고른 종류만 또렷하게, 나머지는 농도 0.15로 남겨 시간축 안의 분포가 보이게 합니다.
   var recs = document.querySelectorAll('.rec[data-kind]');
