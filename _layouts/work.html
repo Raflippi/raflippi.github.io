@@ -1,24 +1,87 @@
 ---
 layout: default
 ---
-<article class="page">
-  <header class="page-head">
-    <p class="meta">
-      {% if page.date %}
-        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
-      {% endif %}
-      {% if page.kind %}
-        {% if page.date %}<span class="dot" aria-hidden="true">·</span>{% endif %}
-        <a href="{{ '/기록/' | relative_url }}#kind-{{ page.kind }}">{{ page.kind }}</a>
-      {% endif %}
-      {% if page.example %}
-        <span class="badge">예시</span>
-      {% endif %}
-    </p>
-    <h1>{{ page.title }}</h1>
-  </header>
-  <div class="prose">
-    {{ content }}
+<article class="frame g6 page{% if page.process %} page-wide is-process{% endif %}{% if page.sequence %} is-seq{% endif %}">
+  <p class="rail-note">
+    {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% endif %}
+    {% if page.kind %}<a href="{{ '/기록/' | relative_url }}#kind-{{ page.kind }}">{{ page.kind }}</a>{% endif %}
+    {% if page.example %}<span>예시</span>{% endif %}
+  </p>
+  <header class="page-head"><h1>{{ page.title }}</h1></header>
+
+  {% if page.sequence %}
+  {% assign n = page.sequence.count %}
+  {% assign last = n | minus: 1 %}
+  <div class="prose seq-intro">{{ content }}</div>
+  <section class="seq" style="--n: {{ n }}" data-count="{{ n }}" aria-label="{{ page.title }} 스케치 순서">
+    <div class="seq-track">
+      <div class="seq-stage">
+        <p class="seq-counter no" aria-hidden="true"><span class="seq-now">{{ n }}</span>/{{ n }}</p>
+        <div class="seq-view" role="img" aria-label="{{ page.sequence.alt }}">
+          {% for i in (1..n) %}{% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
+          <img class="seq-frame" src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="" width="1400" height="1120" decoding="async">{% endfor %}
+        </div>
+        <div class="seq-progress" aria-hidden="true">
+          <span class="seq-line"><i class="seq-fill"></i></span>
+          <span class="seq-ticks">{% for i in (1..n) %}<b></b>{% endfor %}</span>
+        </div>
+      </div>
+      <div class="seq-spacer" aria-hidden="true"></div>
+    </div>
+    <div class="seq-all">
+      <p class="seq-all-h rail-note">전체</p>
+      <ul class="seq-grid">
+        {% for i in (1..n) %}{% if i < 10 %}{% assign nn = i | prepend: '0' %}{% else %}{% assign nn = i %}{% endif %}
+        <li><figure><img src="{{ page.sequence.dir | append: '/' | append: nn | append: '.webp' | relative_url }}" alt="스케치 {{ nn }}/{{ n }}" width="1400" height="1120" loading="lazy"><figcaption class="no">{{ nn }}/{{ n }}</figcaption></figure></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% elsif page.process %}
+  <p class="lede-wide">한 프로젝트의 과정 자료입니다. 칸의 폭과 빈 칸이 배치를 만듭니다.</p>
+  <div class="process-bar">
+    <nav class="filter layout-switch" aria-label="배치">
+      <a href="#layout-order" data-layout="order" class="is-on">과정 순서</a>
+      <a href="#layout-collage" data-layout="collage">구성</a>
+    </nav>
+    <nav class="filter stage-filter" aria-label="과정">
+      <a href="#stage-all" data-stage="all" class="is-on">전체</a>
+      <a href="#stage-스케치" data-stage="스케치">스케치</a>
+      <a href="#stage-모형" data-stage="모형">모형</a>
+      <a href="#stage-컨셉" data-stage="컨셉">컨셉</a>
+      <a href="#stage-모델링" data-stage="모델링">모델링</a>
+      <a href="#stage-최종 모형" data-stage="최종 모형">최종 모형</a>
+    </nav>
   </div>
+  <ul class="process" data-layout="order">
+    {% for item in page.process %}
+    <li class="process-item{% if item.real %} is-real{% endif %}"
+        data-stage="{{ item.stage }}"
+        data-a="{{ item.start_a }} / span {{ item.span_a }}"
+        data-b="{{ item.start_b }} / span {{ item.span_b }}"
+        data-span="{{ item.span_a }}"
+        style="grid-column: {{ item.start_a }} / span {{ item.span_a }};">
+      <figure>
+        {% if item.webp %}
+        <picture>
+          <source srcset="{{ item.webp | relative_url }}" type="image/webp">
+          <img src="{{ item.image | relative_url }}" alt="{{ page.title }} {{ item.seq }} {{ item.label | default: item.stage }}" width="1600" height="1200" style="aspect-ratio: {{ item.ratio }};" loading="lazy">
+        </picture>
+        {% else %}
+        <img src="{{ item.image | relative_url }}" alt="{{ page.title }} {{ item.seq }} {{ item.label | default: item.stage }}" width="1600" height="1200" style="aspect-ratio: {{ item.ratio }};" loading="lazy">
+        {% endif %}
+        <figcaption><span class="no">{{ item.seq }}</span> {{ item.label | default: item.stage }}</figcaption>
+      </figure>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="prose process-prose">{{ content }}</div>
+  {% else %}
+    {% if page.image %}
+    <figure class="work-fig"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}" width="1200" height="1000"></figure>
+    {% endif %}
+    <div class="prose">{{ content }}</div>
+  {% endif %}
+
   <p class="back"><a href="{{ '/기록/' | relative_url }}">기록 목록으로</a></p>
 </article>

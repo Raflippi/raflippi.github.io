@@ -1,14 +1,14 @@
 {% assign current = page.url | default: '/' %}
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="{{ '/' | relative_url }}"{% if current == '/' %} aria-current="page"{% endif %}>홈</a>
-      <a href="{{ '/기록/' | relative_url }}"{% if page.collection == 'works' or current == '/기록/' %} aria-current="page"{% endif %}>기록</a>
-      <a href="{{ '/글/' | relative_url }}"{% if page.collection == 'posts' or page.layout == 'post' or current == '/글/' %} aria-current="page"{% endif %}>글</a>
-      <a href="{{ '/사무소/' | relative_url }}"{% if current == '/사무소/' %} aria-current="page"{% endif %}>사무소</a>
-      <a href="{{ '/소개/' | relative_url }}"{% if current == '/소개/' %} aria-current="page"{% endif %}>소개</a>
-      <a href="{{ '/연락/' | relative_url }}"{% if current == '/연락/' %} aria-current="page"{% endif %}>연락</a>
+  <div class="frame">
+    <nav class="corridor" aria-label="주요 메뉴">
+      <a href="{{ '/' | relative_url }}"{% if current == '/' %} aria-current="page"{% endif %}><span class="no">01</span><span class="nm">홈</span></a>
+      <a href="{{ '/기록/' | relative_url }}"{% if page.collection == 'works' or current == '/기록/' %} aria-current="page"{% endif %}><span class="no">02</span><span class="nm">기록</span></a>
+      <a href="{{ '/글/' | relative_url }}"{% if page.layout == 'post' or current == '/글/' %} aria-current="page"{% endif %}><span class="no">03</span><span class="nm">글</span></a>
+      <a href="{{ '/사무소/' | relative_url }}"{% if current == '/사무소/' %} aria-current="page"{% endif %}><span class="no">04</span><span class="nm">사무소</span></a>
+      <a href="{{ '/소개/' | relative_url }}"{% if current == '/소개/' %} aria-current="page"{% endif %}><span class="no">05</span><span class="nm">소개</span></a>
+      <a href="{{ '/연락/' | relative_url }}"{% if current == '/연락/' %} aria-current="page"{% endif %}><span class="no">06</span><span class="nm">연락</span></a>
     </nav>
+    <div class="lv lv-datum" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </header>

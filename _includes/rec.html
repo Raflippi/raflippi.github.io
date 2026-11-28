@@ -1,0 +1,12 @@
+{% assign w = include.work %}
+{% case w.kind %}{% when '프로젝트' %}{% assign k = 'p' %}{% when '작품' %}{% assign k = 'w' %}{% else %}{% assign k = 'd' %}{% endcase %}
+<li class="rec rec-{{ k }}" data-kind="{{ w.kind }}">
+  <a class="rec-link" href="{{ w.url | relative_url }}">
+    {% if w.image %}<span class="rec-fig"><img src="{{ w.image | relative_url }}" alt="{{ w.title }}" loading="lazy" width="1200" height="1000"></span>{% endif %}
+    <span class="rec-text">
+      <span class="rec-meta"><time datetime="{{ w.date | date: '%Y-%m-%d' }}">{{ w.date | date: '%Y.%m.%d' }}</time><span>{{ w.kind }}</span>{% if w.example %}<span>예시</span>{% endif %}</span>
+      <span class="rec-title">{{ w.title }}</span>
+      {% if w.summary %}<span class="rec-sum">{{ w.summary }}</span>{% endif %}
+    </span>
+  </a>
+</li>

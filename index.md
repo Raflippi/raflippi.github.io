@@ -2,56 +2,67 @@
 layout: default
 title: 홈
 permalink: /
+body_class: is-home
 ---
-<section class="hero">
-  <h1>{{ site.title }}</h1>
-  <p>프로젝트·드로잉·작품과, 날짜별로 남긴 글을 한곳에 모읍니다.</p>
+{% assign recent_works = site.works | sort: "date" | reverse %}
+<div class="ruler" aria-hidden="true">
+  <div class="frame"><div class="g6"><div class="ruler-col">
+    <div class="ruler-body" id="ruler">
+      <span class="ticks"></span><span class="axis"></span>
+      <span class="mark" id="ruler-mark"></span>
+      <span class="lvl" style="top:0">+6400</span>
+      <span class="lvl" style="top:50%">+3200</span>
+      <span class="lvl" style="top:100%">+0</span>
+    </div>
+  </div></div></div>
+</div>
+
+<section class="floor floor-0" data-level="0" aria-label="현관">
+  <div class="frame g6">
+    <div class="col-main entrance">
+      <h1 class="name">{{ site.title }}</h1>
+      <p class="lede">프로젝트·드로잉·작품과, 날짜별로 남긴 글을 한곳에 모읍니다.</p>
+      {% assign feat = site.works | where: "featured", true | sort: "date" | last %}
+      {% if feat %}<p class="feature"><time datetime="{{ feat.date | date: '%Y-%m-%d' }}">{{ feat.date | date: '%Y.%m.%d' }}</time><a href="{{ feat.url | relative_url }}">{{ feat.title }}</a></p>{% endif %}
+    </div>
+  </div>
 </section>
 
-<section class="section" aria-labelledby="recent-posts">
-  <div class="section-head">
-    <h2 id="recent-posts">최근 글</h2>
-    <a href="{{ '/글/' | relative_url }}">글 모두 보기</a>
+<section class="floor floor-1" data-level="3200" aria-labelledby="recent-works">
+  <div class="frame">
+    <div class="lv" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="g6">
+      <div class="col-main">
+        <div class="floor-head">
+          <h2 id="recent-works">최근 기록</h2>
+          <a href="{{ '/기록/' | relative_url }}">기록 모두 보기</a>
+        </div>
+        <ul class="recs recs-5">
+          {% for work in recent_works limit: 5 %}{% include rec.html work=work %}{% endfor %}
+        </ul>
+      </div>
+    </div>
   </div>
-  {% if site.posts.size == 0 %}
-    <p class="empty">아직 올린 글이 없습니다.</p>
-  {% else %}
-    <ul class="entry-list">
-      {% for post in site.posts limit: 8 %}
-        <li>
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          {% if post.example %}<span class="badge">예시</span>{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
 </section>
 
-<section class="section" aria-labelledby="recent-works">
-  <div class="section-head">
-    <h2 id="recent-works">최근 기록</h2>
-    <a href="{{ '/기록/' | relative_url }}">기록 모두 보기</a>
+<section class="floor floor-2" data-level="6400" aria-labelledby="recent-posts">
+  <div class="frame">
+    <div class="lv" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="g6">
+      <div class="col-main">
+        <div class="floor-head">
+          <h2 id="recent-posts">최근 글</h2>
+          <a href="{{ '/글/' | relative_url }}">글 모두 보기</a>
+        </div>
+        <ul class="rows">
+          {% for post in site.posts limit: 4 %}
+          <li class="row5">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
   </div>
-  {% assign recent_works = site.works | sort: "date" | reverse %}
-  {% if recent_works.size == 0 %}
-    <p class="empty">아직 올린 작업이 없습니다.</p>
-  {% else %}
-    <ul class="entry-list">
-      {% for work in recent_works limit: 3 %}
-        <li>
-          {% if work.date %}
-            <time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y.%m.%d' }}</time>
-          {% else %}
-            <span class="meta"></span>
-          {% endif %}
-          <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
-          <span>
-            {% if work.kind %}<span class="kind">{{ work.kind }}</span>{% endif %}
-            {% if work.example %}<span class="badge">예시</span>{% endif %}
-          </span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
 </section>

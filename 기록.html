@@ -2,64 +2,24 @@
 layout: page
 title: 기록
 permalink: /기록/
+code: "02"
+wide: true
 ---
-<p>프로젝트와 드로잉, 작품을 모아 둡니다. 최신 작업이 위에 옵니다.</p>
-
 {% assign works = site.works | sort: "date" | reverse %}
-{% assign kinds = "프로젝트,드로잉,작품" | split: "," %}
-
+<div class="intro">
+  <p>프로젝트와 드로잉, 작품을 날짜순으로 모아 둡니다. 칸의 폭이 종류를 말합니다. 프로젝트는 네 칸, 작품은 세 칸, 드로잉은 두 칸을 씁니다. 비어 있는 칸은 비워 둔 칸입니다.</p>
+  <nav class="filter" aria-label="종류">
+    <a href="#all" data-filter="all">전체</a>
+    <a href="#kind-프로젝트" data-filter="프로젝트">프로젝트 4</a>
+    <a href="#kind-작품" data-filter="작품">작품 3</a>
+    <a href="#kind-드로잉" data-filter="드로잉">드로잉 2</a>
+  </nav>
+</div>
+<div class="lv" aria-hidden="true"><i></i><i></i><i></i></div>
 {% if works.size == 0 %}
 <p class="empty">아직 올린 작업이 없습니다.</p>
 {% else %}
-<nav class="jump-nav" aria-label="종류">
-  <a href="#all">전체</a>
-  {% for kind in kinds %}
-    {% assign group = works | where: "kind", kind %}
-    {% if group.size > 0 %}
-  <a href="#kind-{{ kind }}">{{ kind }}</a>
-    {% endif %}
-  {% endfor %}
-</nav>
-
-<section class="archive-block" id="all">
-  <h2>전체</h2>
-  <ul class="entry-list">
-    {% for work in works %}
-    <li>
-      {% if work.date %}
-      <time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y.%m.%d' }}</time>
-      {% else %}
-      <span class="meta"></span>
-      {% endif %}
-      <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
-      <span>
-        {% if work.kind %}<span class="kind">{{ work.kind }}</span>{% endif %}
-        {% if work.example %}<span class="badge">예시</span>{% endif %}
-      </span>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-
-{% for kind in kinds %}
-  {% assign group = works | where: "kind", kind %}
-  {% if group.size > 0 %}
-<section class="archive-block" id="kind-{{ kind }}">
-  <h2>{{ kind }}</h2>
-  <ul class="entry-list">
-    {% for work in group %}
-    <li>
-      {% if work.date %}
-      <time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y.%m.%d' }}</time>
-      {% else %}
-      <span class="meta"></span>
-      {% endif %}
-      <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
-      {% if work.example %}<span class="badge">예시</span>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-  {% endif %}
-{% endfor %}
+<ul class="recs recs-6" id="all">
+  {% for work in works %}{% include rec.html work=work %}{% endfor %}
+</ul>
 {% endif %}

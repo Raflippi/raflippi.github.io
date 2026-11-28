@@ -1,0 +1,7 @@
+이 폴더의 글꼴은 모두 SIL Open Font License 1.1 아래 배포됩니다.
+
+- Noto Serif KR
+- Pretendard
+- IBM Plex Mono
+
+라이선스 전문: https://openfontlicense.org/open-font-license-official-text/
