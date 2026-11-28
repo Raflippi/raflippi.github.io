@@ -1,0 +1,81 @@
+# 기록
+
+프로젝트·드로잉·작품과 날짜별 글을 한곳에 남기는 GitHub Pages 사이트입니다. Jekyll로 만들어졌으며, GitHub Actions 없이 GitHub Pages의 기본 빌드를 사용합니다.
+
+사이트 제목은 `_config.yml`의 `title` 값입니다. 기본값은 `기록`이며, 이 값만 고치면 됩니다.
+
+실명, 토큰, 개인정보는 어디에도 넣지 마세요. 저장소와 사이트는 공개됩니다.
+
+## 새 글 쓰기
+
+1. `_posts` 폴더에 파일을 만듭니다.
+2. 파일 이름은 반드시 아래 형식입니다.
+
+   `YYYY-MM-DD-제목.md`
+
+   예: `2026-11-28-첫-기록.md`
+
+3. 파일 맨 위에 머리말(front matter)을 적습니다.
+
+```yaml
+---
+title: 글 제목
+date: 2026-11-28
+tags:
+  - 메모
+---
+```
+
+4. 머리말 아래에 본문을 마크다운으로 적습니다.
+5. `example: true`는 예시 글에만 씁니다. 실제 글에서는 이 줄을 빼 주세요.
+
+## 작업 올리기
+
+프로젝트, 드로잉, 작품은 `_works` 폴더에 둡니다. 파일 이름은 자유롭게 지어도 됩니다.
+
+```yaml
+---
+title: 작업 제목
+date: 2026-11-28
+kind: 프로젝트
+---
+```
+
+- `date`는 `YYYY-MM-DD` 형식입니다. 기록 페이지에서 최신 작업이 위에 오도록 이 날짜로 정렬합니다.
+- `kind`는 `프로젝트`, `드로잉`, `작품` 중 하나입니다.
+- 예시 자료에만 `example: true`를 넣습니다.
+
+올리면 기록 페이지에 자동으로 나타나고, 종류별로도 모아 볼 수 있습니다.
+
+## 사이트 주소 설정
+
+`_config.yml`에서 아래 두 값을 고칩니다.
+
+- `url`: `https://<아이디>.github.io`
+- `baseurl`: 사용자 사이트(`<아이디>.github.io` 저장소)라면 비워 둡니다. 프로젝트 사이트라면 `/저장소이름`을 적습니다.
+
+## 게시하는 방법
+
+공식 문서 기준입니다. [Quickstart](https://docs.github.com/en/pages/quickstart), [사이트 만들기](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [게시 원본 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+1. [GitHub](https://github.com) 계정을 만듭니다. 아직 없으시면 이 단계에서 회원가입만 하시면 됩니다.
+2. 오른쪽 위 **New repository**로 저장소를 만듭니다. 이름은 반드시 `<아이디>.github.io`입니다. 아이디에 대문자가 있으면 소문자로 씁니다. 예: 아이디가 `Octocat`이면 `octocat.github.io`.
+3. GitHub Free에서는 저장소를 **Public(공개)** 으로 두어야 Pages를 쓸 수 있습니다. Add a README를 켠 뒤 Create repository를 누릅니다.
+4. Cursor에서 이 저장소를 연 다음, 이 폴더 안의 파일(사이트 소스)을 저장소 루트에 두고 해당 브랜치에 push합니다. `_config.yml`이 저장소 맨 위에 있어야 합니다. Pages는 푸시한 뒤 Jekyll로 빌드해 게시합니다. PHP·Ruby·Python 같은 서버 언어는 지원하지 않습니다.
+5. 저장소 **Settings** → 사이드바 **Pages**(Code, planning, and automation 구간)로 갑니다.
+6. Build and deployment의 Source에서 **Deploy from a branch**를 고르고, Branch에서 게시할 브랜치(보통 `main`)를 고릅니다. 폴더는 저장소 루트(`/`)를 고릅니다. **Save**를 누릅니다.
+7. `https://<아이디>.github.io`에 접속해 확인합니다. 푸시 후 반영까지 **최대 10분** 걸릴 수 있습니다. Settings > Pages의 Visit site로도 열 수 있습니다. 한 시간이 지나도 안 보이면 빌드 오류를 확인합니다.
+8. 계정마다 사용자(또는 조직) 사이트는 **하나**입니다. 이후 수정은 Cursor에서 고친 뒤 같은 브랜치에 다시 push하면 됩니다.
+
+공개 저장소이므로 토큰, 비밀번호, 실명 등 개인정보는 넣지 마세요.
+
+## 로컬에서 미리 보기
+
+컴퓨터에 Ruby가 있으면 이 폴더에서 아래를 실행합니다.
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+브라우저에서 `http://127.0.0.1:4000`을 엽니다.

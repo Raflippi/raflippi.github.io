@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="page">
+  <header class="page-head">
+    <p class="meta">
+      {% if page.date %}
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
+      {% endif %}
+      {% if page.kind %}
+        {% if page.date %}<span class="dot" aria-hidden="true">·</span>{% endif %}
+        <a href="{{ '/기록/' | relative_url }}#kind-{{ page.kind }}">{{ page.kind }}</a>
+      {% endif %}
+      {% if page.example %}
+        <span class="badge">예시</span>
+      {% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/기록/' | relative_url }}">기록 목록으로</a></p>
+</article>

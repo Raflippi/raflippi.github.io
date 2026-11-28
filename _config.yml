@@ -1,0 +1,55 @@
+# 사이트 제목입니다. 바꾸려면 이 값만 고치면 됩니다.
+title: 기록
+description: 프로젝트·드로잉·작품과 날짜별 글을 남기는 기록
+lang: ko
+timezone: Asia/Seoul
+
+# 주소를 넣으려면 url을 https://<아이디>.github.io 로 적습니다.
+# 사용자 사이트(<아이디>.github.io 저장소)라면 baseurl은 비워 둡니다.
+# 프로젝트 사이트(다른 저장소 이름)라면 baseurl을 /저장소이름 으로 적습니다.
+url: "https://raflippi.github.io"
+baseurl: ""
+
+# GitHub Pages가 기본으로 지원하는 플러그인만 사용합니다.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 프로젝트·드로잉·작품 기록
+collections:
+  works:
+    output: true
+    permalink: /기록/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: work
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# 글의 주소 형식입니다. 예: /글/2026/11/28/첫-기록/
+permalink: /글/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
+  - .gitignore

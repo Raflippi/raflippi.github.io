@@ -1,0 +1,65 @@
+---
+layout: page
+title: 기록
+permalink: /기록/
+---
+<p>프로젝트와 드로잉, 작품을 모아 둡니다. 최신 작업이 위에 옵니다.</p>
+
+{% assign works = site.works | sort: "date" | reverse %}
+{% assign kinds = "프로젝트,드로잉,작품" | split: "," %}
+
+{% if works.size == 0 %}
+<p class="empty">아직 올린 작업이 없습니다.</p>
+{% else %}
+<nav class="jump-nav" aria-label="종류">
+  <a href="#all">전체</a>
+  {% for kind in kinds %}
+    {% assign group = works | where: "kind", kind %}
+    {% if group.size > 0 %}
+  <a href="#kind-{{ kind }}">{{ kind }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>
+
+<section class="archive-block" id="all">
+  <h2>전체</h2>
+  <ul class="entry-list">
+    {% for work in works %}
+    <li>
+      {% if work.date %}
+      <time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y.%m.%d' }}</time>
+      {% else %}
+      <span class="meta"></span>
+      {% endif %}
+      <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
+      <span>
+        {% if work.kind %}<span class="kind">{{ work.kind }}</span>{% endif %}
+        {% if work.example %}<span class="badge">예시</span>{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% for kind in kinds %}
+  {% assign group = works | where: "kind", kind %}
+  {% if group.size > 0 %}
+<section class="archive-block" id="kind-{{ kind }}">
+  <h2>{{ kind }}</h2>
+  <ul class="entry-list">
+    {% for work in group %}
+    <li>
+      {% if work.date %}
+      <time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y.%m.%d' }}</time>
+      {% else %}
+      <span class="meta"></span>
+      {% endif %}
+      <a href="{{ work.url | relative_url }}">{{ work.title }}</a>
+      {% if work.example %}<span class="badge">예시</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+  {% endif %}
+{% endfor %}
+{% endif %}
