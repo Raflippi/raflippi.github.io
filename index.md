@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 홈
+title: Raflippi
 permalink: /
 body_class: is-home
 ---

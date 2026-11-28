@@ -1,8 +1,8 @@
-# 기록
+# Raflippi
 
 프로젝트·드로잉·작품과 날짜별 글을 한곳에 남기는 GitHub Pages 사이트입니다. Jekyll로 만들어졌으며, GitHub Actions 없이 GitHub Pages의 기본 빌드를 사용합니다.
 
-사이트 제목은 `_config.yml`의 `title` 값입니다. 기본값은 `기록`이며, 이 값만 고치면 됩니다.
+사이트 이름은 `_config.yml`의 `title` 값입니다. 지금은 `Raflippi`입니다.
 
 이 저장소와 사이트는 공개됩니다. 공개해도 되는 내용만 올려 주세요.
 

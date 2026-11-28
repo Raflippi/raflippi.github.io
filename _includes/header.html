@@ -1,6 +1,7 @@
 {% assign current = page.url | default: '/' %}
 <header class="site-header">
   <div class="frame">
+    <p class="site-mark"><a href="{{ '/' | relative_url }}">Raflippi</a></p>
     <nav class="corridor" aria-label="주요 메뉴">
       <a href="{{ '/' | relative_url }}"{% if current == '/' %} aria-current="page"{% endif %}><span class="no">01</span><span class="nm">홈</span></a>
       <a href="{{ '/기록/' | relative_url }}"{% if page.collection == 'works' or current == '/기록/' %} aria-current="page"{% endif %}><span class="no">02</span><span class="nm">기록</span></a>

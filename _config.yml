@@ -1,6 +1,8 @@
-# 사이트 제목입니다. 바꾸려면 이 값만 고치면 됩니다.
-title: 기록
+# 사이트 이름입니다. 바꾸려면 이 값만 고치면 됩니다.
+title: Raflippi
+tagline: 기록
 description: 프로젝트·드로잉·작품과 날짜별 글을 남기는 기록
+author: Raflippi
 lang: ko
 timezone: Asia/Seoul
 
