@@ -108,9 +108,12 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .intro { padding: 24px 0 40px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .intro p { grid-column: 2 / span 3; margin: 0; padding: 0 16px; font-family: var(--serif); font-size: 16px; line-height: 32px; max-width: 680px; }
 .filter { grid-column: 2 / span 4; padding: 24px 16px 0; display: flex; gap: 24px; }
-.filter a { text-decoration: none; color: var(--muted); }
-.filter a.is-on { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
-.empty { padding: 24px 16px; color: var(--muted); }
+.filter a { text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 400; }
+.filter a.is-on { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.empty { padding: 24px 16px; color: var(--muted); font-size: 13px; line-height: 24px; }
+.filter-empty { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 24px 0; color: var(--muted); font-size: 13px; line-height: 24px; }
+.filter-empty span { grid-column: 2 / span 3; padding: 0 16px; }
+.filter-empty[hidden] { display: none; }
 
 /* ── 기록 칸: 프로젝트 4 / 작품 3 / 드로잉 2 ── */
 .recs { list-style: none; margin: 0; padding: 0; display: grid; align-items: start; }
@@ -118,6 +121,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .recs-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .rec { position: relative; z-index: 1; border-top: 1px solid var(--line); transition: opacity .15s ease-out; }
 .rec.is-dim { opacity: .15; }
+.rec.is-off { display: none; }
 .rec-p { grid-column: span 4; }
 .rec-w { grid-column: span 3; }
 .rec-d { grid-column: span 2; }
@@ -251,6 +255,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .prose { font-size: 17px; line-height: 32px; }
   .intro p, .filter { grid-column: 1 / -1; padding-left: 0; padding-right: 0; }
   .filter { flex-wrap: wrap; gap: 8px 24px; }
+  .filter-empty { grid-template-columns: 1fr; }
+  .filter-empty span { grid-column: 1 / -1; padding: 0; }
   .intro { grid-template-columns: 1fr; }
   .rec-p { grid-column: span 2; }
   .rec-w, .rec-d { grid-column: span 1; }
@@ -523,15 +529,47 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-.person { grid-column: 2 / span 3; padding: 24px 16px 48px 0; border-top: 1px solid var(--axis); }
+.person { grid-column: 2 / span 4; padding: 24px 0 48px; border-top: 1px solid var(--axis); }
 .person-name { font-family: var(--serif); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0.04em; }
 .person-role { margin: 8px 0 0; font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); letter-spacing: 0.04em; }
 .person-bio { margin-top: 24px; min-height: 96px; max-width: 660px; font-family: var(--serif); font-size: 18px; line-height: 32px; }
 .person-bio p { margin: 0 0 16px; }
 .person-bio p:last-child { margin-bottom: 0; }
+.people-tree { margin-top: 8px; }
+.people-branch { list-style: none; margin: 0; padding: 0; }
+.people-label { display: block; font-family: var(--mono), var(--sans); font-size: 12px; line-height: 16px; letter-spacing: 0.04em; color: var(--muted); }
+.people-branch.is-2 > .people-node { position: relative; }
+.people-branch.is-2 > .people-node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 1px;
+  height: 16px;
+  background: var(--axis);
+}
+.people-branch.is-3 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--axis);
+}
+.people-branch.is-3 > .people-node { position: relative; }
+.people-branch.is-4 { position: relative; margin: 0; padding-top: 16px; }
+.people-branch.is-4::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 16px;
+  background: var(--axis);
+}
 @media (max-width: 768px) {
   .people { grid-template-columns: 1fr; }
   .people-h, .person { grid-column: 1 / -1; padding-left: 0; padding-right: 0; }
+  .people-branch.is-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ── 연재 목록 ── */

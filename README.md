@@ -95,5 +95,5 @@ bundle exec jekyll serve
 
 ## 구성원
 
-사무소 페이지의 구성원은 `_data/people.yml`에 적습니다. `name`은 필수이고, `role`과 `bio`는 없어도 됩니다. 소개를 비워 두면 자리만 남습니다.
+사무소 페이지의 구성원은 `_data/people.yml`에 적습니다. 맨 위 칸의 `name`은 필수이고, `role`과 `bio`는 없어도 됩니다. 소개를 비워 두면 자리만 남습니다. 아래 이름은 `members`에 적습니다.
 

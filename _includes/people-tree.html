@@ -1,0 +1,23 @@
+<ul class="people-branch is-2">
+  {% for a in include.nodes %}
+  <li class="people-node">
+    <span class="people-label">{{ a.name }}</span>
+    {% if a.members and a.members.size > 0 %}
+    <ul class="people-branch is-3">
+      {% for b in a.members %}
+      <li class="people-node">
+        <span class="people-label">{{ b.name }}</span>
+        {% if b.members and b.members.size > 0 %}
+        <ul class="people-branch is-4">
+          {% for c in b.members %}
+          <li class="people-node"><span class="people-label">{{ c.name }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

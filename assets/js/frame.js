@@ -21,13 +21,20 @@
       ticksEl.innerHTML = html;
     }
   }
-  // 기록: 고른 종류만 또렷하게, 나머지는 농도 0.15로 남겨 시간축 안의 분포가 보이게 합니다.
+  // 기록: 고른 종류만 보이고, 맞는 기록이 없으면 빈 줄을 보여 줍니다.
   var recs = document.querySelectorAll('.rec[data-kind]');
   var links = document.querySelectorAll('[data-filter]');
+  var recEmpty = document.querySelector('.filter-empty');
   if (links.length) {
     var apply = function (kind) {
-      recs.forEach(function (r) { r.classList.toggle('is-dim', kind !== 'all' && r.getAttribute('data-kind') !== kind); });
+      var n = 0;
+      recs.forEach(function (r) {
+        var on = kind === 'all' || r.getAttribute('data-kind') === kind;
+        r.classList.toggle('is-off', !on);
+        if (on) n += 1;
+      });
       links.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-filter') === kind); });
+      if (recEmpty) recEmpty.hidden = n > 0;
     };
     var fromHash = function () {
       var h = decodeURIComponent(location.hash || '');
