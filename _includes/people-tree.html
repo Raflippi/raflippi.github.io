@@ -1,23 +1,18 @@
-<ul class="people-branch is-2">
+<div class="roster-branch is-{{ include.level }}">
   {% for a in include.nodes %}
-  <li class="people-node">
-    <span class="people-label"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</span>
+  <div class="roster-row is-{{ include.level }}{% if a.members and a.members.size > 0 %} has-branch{% endif %}">
     {% if a.members and a.members.size > 0 %}
-    <ul class="people-branch is-3">
-      {% for b in a.members %}
-      <li class="people-node">
-        <span class="people-label"{% if b.lang %} lang="{{ b.lang }}"{% endif %}>{{ b.name }}</span>
-        {% if b.members and b.members.size > 0 %}
-        <ul class="people-branch is-4">
-          {% for c in b.members %}
-          <li class="people-node"><span class="people-label"{% if c.lang %} lang="{{ c.lang }}"{% endif %}>{{ c.name }}</span></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+    <button type="button" class="people-label" aria-expanded="false"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</button>
+    {% else %}
+    <span class="people-label"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</span>
     {% endif %}
-  </li>
+  </div>
+  {% if a.members and a.members.size > 0 %}
+    {% if include.level == 2 %}
+      {% include people-tree.html nodes=a.members level=3 %}
+    {% elsif include.level == 3 %}
+      {% include people-tree.html nodes=a.members level=4 %}
+    {% endif %}
+  {% endif %}
   {% endfor %}
-</ul>
+</div>

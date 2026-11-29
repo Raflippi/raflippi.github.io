@@ -203,4 +203,43 @@
     window.addEventListener('resize', onScroll);
     readTarget(); current = target; paint(current);
   }
+
+  var roster = document.getElementById('roster');
+  if (roster) {
+    var setOpen = function (row, on) {
+      var btn = row.querySelector(':scope > button, :scope > .person-name > button');
+      var branch = row.nextElementSibling;
+      row.classList.toggle('is-open', on);
+      if (branch && branch.classList.contains('roster-branch')) {
+        branch.classList.toggle('is-open', on);
+        if (!on) {
+          branch.querySelectorAll('.roster-row.has-branch.is-open, .roster-branch.is-open').forEach(function (el) {
+            el.classList.remove('is-open');
+          });
+          branch.querySelectorAll('button[aria-expanded="true"]').forEach(function (b) {
+            b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      }
+      if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    roster.querySelectorAll('.roster-row.has-branch').forEach(function (row) {
+      var btn = row.querySelector(':scope > button, :scope > .person-name > button');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        setOpen(row, !row.classList.contains('is-open'));
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var opens = roster.querySelectorAll('.roster-row.has-branch.is-open');
+      if (opens.length) setOpen(opens[opens.length - 1], false);
+    });
+    document.addEventListener('click', function (e) {
+      if (roster.contains(e.target)) return;
+      roster.querySelectorAll('.roster-row.has-branch.is-open').forEach(function (row) {
+        setOpen(row, false);
+      });
+    });
+  }
 })();
