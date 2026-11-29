@@ -522,17 +522,18 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   letter-spacing: 0.04em;
 }
 .roster { grid-column: 2 / span 3; }
-.roster-row.is-1 { padding: 0 0 8px; }
-.roster-row.is-2,
-.roster-row.is-3,
-.roster-row.is-4 { padding: 8px 0; }
+.roster-row.is-1 { padding: 0 0 24px; }
+.roster-row.is-2 { padding: 0 0 16px; }
+.roster-row.is-3 { padding: 4px 0; }
+.roster-row.is-4 { padding: 16px 0 0; }
 .person-name {
   margin: 0;
   font-family: var(--serif);
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 32px;
+  line-height: 40px;
   font-weight: 600;
   letter-spacing: 0.04em;
+  color: var(--ink);
   font-variant-ligatures: no-common-ligatures;
 }
 .person-role { margin: 8px 0 0; font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); letter-spacing: 0.04em; }
@@ -542,15 +543,41 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .people-label {
   display: block;
   font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ink);
   font-variant-ligatures: no-common-ligatures;
 }
-.people-label:lang(ja) { letter-spacing: 0; }
-.roster-row.is-2 .people-label { font-size: 20px; line-height: 28px; }
-.roster-row.is-3 .people-label { font-size: 16px; line-height: 24px; }
-.roster-row.is-4 .people-label { font-size: 14px; line-height: 24px; }
+.roster-row.is-2 {
+  --track: 0.06em;
+  --track-from: 0.12em;
+}
+.roster-row.is-2 .people-label {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: var(--track);
+  color: color-mix(in srgb, var(--ink) 80%, var(--paper));
+}
+.roster-row.is-3 {
+  --track: 0.14em;
+  --track-from: 0.22em;
+}
+.roster-row.is-3 .people-label {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: var(--track);
+  color: color-mix(in srgb, var(--ink) 58%, var(--paper));
+}
+.roster-row.is-4 {
+  --track: 0.04em;
+  --track-from: 0.12em;
+}
+.roster-row.is-4 .people-label {
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: var(--track);
+  color: var(--muted);
+}
 .roster-row.has-branch button {
   appearance: none;
   -webkit-appearance: none;
@@ -587,11 +614,10 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   transition-delay: 0s;
 }
 .roster-clip > .roster-row .people-label {
-  letter-spacing: 0.1em;
+  letter-spacing: var(--track-from);
   transition: letter-spacing 0.42s ease-out;
   transition-delay: 0s;
 }
-.roster-clip > .roster-row .people-label:lang(ja) { letter-spacing: 0.08em; }
 .roster-clip > .roster-row:nth-child(1) { --i: 0; }
 .roster-clip > .roster-row:nth-child(2) { --i: 1; }
 .roster-clip > .roster-row:nth-child(3) { --i: 2; }
@@ -606,12 +632,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row .people-label,
 .roster-branch.is-open > .roster-clip > .roster-row .people-label {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--track);
   transition-delay: calc(var(--i, 0) * 70ms);
-}
-.roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row .people-label:lang(ja),
-.roster-branch.is-open > .roster-clip > .roster-row .people-label:lang(ja) {
-  letter-spacing: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -625,12 +647,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   }
   .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row .people-label,
   .roster-branch:hover > .roster-clip > .roster-row .people-label {
-    letter-spacing: 0.04em;
+    letter-spacing: var(--track);
     transition-delay: calc(var(--i, 0) * 70ms);
-  }
-  .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row .people-label:lang(ja),
-  .roster-branch:hover > .roster-clip > .roster-row .people-label:lang(ja) {
-    letter-spacing: 0;
   }
 }
 

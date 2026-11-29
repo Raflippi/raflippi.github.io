@@ -62,3 +62,12 @@
   src: url("../fonts/noto-serif-jp-600-tsuchi.woff2") format("woff2");
   unicode-range: U+3061, U+3064;
 }
+
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/noto-serif-jp-400-tsuchi.woff2") format("woff2");
+  unicode-range: U+3061, U+3064;
+}
