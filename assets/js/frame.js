@@ -237,6 +237,15 @@
       });
     };
     roster.querySelectorAll('.people-label, .person-name button').forEach(function (el) {
+      el.addEventListener('pointerenter', function () {
+        if (!canHover.matches) return;
+        clearLit();
+        el.classList.add('is-lit');
+      });
+      el.addEventListener('pointerleave', function () {
+        if (!canHover.matches) return;
+        el.classList.remove('is-lit');
+      });
       el.addEventListener('click', function () {
         if (canHover.matches) return;
         clearLit();

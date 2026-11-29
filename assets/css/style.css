@@ -544,44 +544,65 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   display: block;
   font-family: var(--serif);
   font-variant-ligatures: no-common-ligatures;
+  color: var(--name-color, var(--ink));
+  cursor: pointer;
   transition: color 0.2s ease;
 }
+.person-name,
+.person-name button { cursor: pointer; }
 .roster-row.is-2 {
   --track: 0.06em;
   --track-from: 0.12em;
+  --name-color: color-mix(in srgb, var(--ink) 80%, var(--paper));
 }
 .roster-row.is-2 .people-label {
   font-size: 22px;
   line-height: 32px;
   font-weight: 600;
   letter-spacing: var(--track);
-  color: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  color: var(--name-color);
 }
 .roster-row.is-3 {
   --track: 0.14em;
   --track-from: 0.22em;
+  --name-color: color-mix(in srgb, var(--ink) 58%, var(--paper));
 }
 .roster-row.is-3 .people-label {
   font-size: 15px;
   line-height: 24px;
   font-weight: 400;
   letter-spacing: var(--track);
-  color: color-mix(in srgb, var(--ink) 58%, var(--paper));
+  color: var(--name-color);
 }
 .roster-row.is-4 {
   --track: 0.04em;
   --track-from: 0.12em;
+  --name-color: var(--muted);
 }
 .roster-row.is-4 .people-label {
   font-size: 13px;
   line-height: 24px;
   font-weight: 400;
   letter-spacing: var(--track);
-  color: var(--muted);
+  color: var(--name-color);
 }
-.roster .roster-row .people-label:hover,
-.roster .roster-row .people-label:focus-visible,
-.roster .roster-row .people-label.is-lit {
+.roster-row .people-label:hover,
+.roster-row .people-label:focus,
+.roster-row .people-label:focus-visible,
+.roster-row .people-label.is-lit,
+.roster-row.is-2 .people-label:hover,
+.roster-row.is-2 .people-label:focus,
+.roster-row.is-2 .people-label:focus-visible,
+.roster-row.is-2 .people-label.is-lit,
+.roster-row.is-3 .people-label:hover,
+.roster-row.is-3 .people-label:focus,
+.roster-row.is-3 .people-label:focus-visible,
+.roster-row.is-3 .people-label.is-lit,
+.roster-row.is-4 .people-label:hover,
+.roster-row.is-4 .people-label:focus,
+.roster-row.is-4 .people-label:focus-visible,
+.roster-row.is-4 .people-label.is-lit {
+  --name-color: var(--ink);
   color: var(--ink);
 }
 .roster-row.has-branch button {
@@ -591,7 +612,6 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   border: 0;
   padding: 0;
   margin: 0;
-  color: inherit;
   cursor: pointer;
   text-align: left;
 }
