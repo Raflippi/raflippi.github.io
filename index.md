@@ -21,7 +21,7 @@ body_class: is-home
 <section class="floor floor-0" data-level="0" aria-label="현관">
   <div class="frame g6">
     <div class="col-main entrance">
-      <h1 class="name">{{ site.title }}</h1>
+      <h1 class="name">{{ site.display_name }}</h1>
       <p class="lede">프로젝트·드로잉·작품과, 날짜별로 남긴 글을 한곳에 모읍니다.</p>
       {% assign series_eps = site.works | where: "series", "낙서가 건축이 되다" | sort: "ep" %}
       {% assign latest_ep = series_eps | last %}
