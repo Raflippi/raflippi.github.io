@@ -521,7 +521,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   color: var(--muted);
   letter-spacing: 0.04em;
 }
-.roster { grid-column: 2 / span 3; }
+.roster { grid-column: 2 / -1; }
 .roster-row.is-1 { padding: 0 0 24px; }
 .roster-row.is-2 { padding: 0 0 16px; }
 .roster-row.is-3 { padding: 4px 0; }
@@ -678,13 +678,74 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   }
 }
 
+
+.roster-row.has-emblem {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  position: relative;
+}
+.roster-row.has-emblem .person-name {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+}
+.roster-row.has-emblem .person-bio {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.person-emblem {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.85) 62%, #000 78%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.85) 62%, #000 78%);
+  transition: clip-path 0.46s ease, -webkit-clip-path 0.46s ease;
+}
+.person-emblem img {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 140%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.roster-row.has-emblem:hover .person-emblem,
+.roster-row.has-emblem:focus-within .person-emblem,
+.roster-row.has-emblem.is-open .person-emblem {
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .roster-branch,
   .roster-clip > .roster-row,
-  .roster-clip > .roster-row .people-label {
+  .roster-clip > .roster-row .people-label,
+  .person-emblem {
     transition: none !important;
   }
   .roster-clip > .roster-row { transform: none; }
+  .person-emblem {
+    clip-path: none;
+    -webkit-clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease !important;
+  }
+  .roster-row.has-emblem:hover .person-emblem,
+  .roster-row.has-emblem:focus-within .person-emblem,
+  .roster-row.has-emblem.is-open .person-emblem {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 768px) {

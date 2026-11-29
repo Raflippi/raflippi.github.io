@@ -1,12 +1,13 @@
 <div class="roster-branch is-{{ include.level }}">
   <div class="roster-clip">
     {% for a in include.nodes %}
-    <div class="roster-row is-{{ include.level }}{% if a.members and a.members.size > 0 %} has-branch{% endif %}">
+    <div class="roster-row is-{{ include.level }}{% if a.members and a.members.size > 0 %} has-branch{% endif %}{% if a.emblem %} has-emblem{% endif %}">
       {% if a.members and a.members.size > 0 %}
       <button type="button" class="people-label" aria-expanded="false"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</button>
       {% else %}
       <span class="people-label" tabindex="0"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</span>
       {% endif %}
+      {% include person-emblem.html person=a %}
     </div>
     {% if a.members and a.members.size > 0 %}
       {% if include.level == 2 %}

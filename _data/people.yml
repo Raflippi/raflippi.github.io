@@ -1,6 +1,8 @@
 # 구성원입니다. 맨 위 칸은 소개 자리가 있습니다. 소개가 비어 있으면 화면에는 자리를 비우지 않습니다.
 # 아래 이름은 members에 적습니다. 이름은 모두 같은 줄에서 시작하며, 아래 단으로 갈수록 작아집니다. 커서를 올리거나 누르면 펼쳐집니다.
+# emblem은 선택입니다. 이미지 경로를 적으면 이름 옆에 휘장처럼 펼쳐집니다. 지금은 Raf Lippi만 있습니다.
 - name: Raf Lippi
+  emblem: /assets/img/emblems/raf-lippi.webp
   role:
   bio:
   members:
