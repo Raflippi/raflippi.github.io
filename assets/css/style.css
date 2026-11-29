@@ -521,16 +521,11 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   color: var(--muted);
   letter-spacing: 0.04em;
 }
-.roster {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: start;
-}
-.roster-row.is-1 { grid-column: 2 / -1; padding: 0 0 8px; }
-.roster-row.is-2 { grid-column: 3 / -1; padding: 8px 0; }
-.roster-row.is-3 { grid-column: 4 / -1; padding: 8px 0; }
-.roster-row.is-4 { grid-column: 5 / -1; padding: 8px 0; }
+.roster { grid-column: 2 / span 3; }
+.roster-row.is-1 { padding: 0 0 8px; }
+.roster-row.is-2,
+.roster-row.is-3,
+.roster-row.is-4 { padding: 8px 0; }
 .person-name {
   margin: 0;
   font-family: var(--serif);
@@ -578,45 +573,78 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   outline-offset: 4px;
 }
 .roster-branch {
-  display: none;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: start;
-}
-.roster-row.has-branch.is-open + .roster-branch,
-.roster-branch.is-open {
   display: grid;
-  animation: roster-in 0.16s ease;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.48s ease-out;
 }
+.roster-clip { overflow: hidden; min-height: 0; }
+.roster-row.has-branch.is-open + .roster-branch,
+.roster-branch.is-open { grid-template-rows: 1fr; }
+.roster-clip > .roster-row {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.36s ease-out, transform 0.36s ease-out;
+  transition-delay: 0s;
+}
+.roster-clip > .roster-row .people-label {
+  letter-spacing: 0.1em;
+  transition: letter-spacing 0.42s ease-out;
+  transition-delay: 0s;
+}
+.roster-clip > .roster-row .people-label:lang(ja) { letter-spacing: 0.08em; }
+.roster-clip > .roster-row:nth-child(1) { --i: 0; }
+.roster-clip > .roster-row:nth-child(2) { --i: 1; }
+.roster-clip > .roster-row:nth-child(3) { --i: 2; }
+.roster-clip > .roster-row:nth-child(4) { --i: 3; }
+.roster-clip > .roster-row:nth-child(5) { --i: 4; }
+
+.roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row,
+.roster-branch.is-open > .roster-clip > .roster-row {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row .people-label,
+.roster-branch.is-open > .roster-clip > .roster-row .people-label {
+  letter-spacing: 0.04em;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row .people-label:lang(ja),
+.roster-branch.is-open > .roster-clip > .roster-row .people-label:lang(ja) {
+  letter-spacing: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .roster-row.has-branch:hover + .roster-branch,
-  .roster-branch:hover {
-    display: grid;
-    animation: roster-in 0.16s ease;
+  .roster-branch:hover { grid-template-rows: 1fr; }
+  .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row,
+  .roster-branch:hover > .roster-clip > .roster-row {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row .people-label,
+  .roster-branch:hover > .roster-clip > .roster-row .people-label {
+    letter-spacing: 0.04em;
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row .people-label:lang(ja),
+  .roster-branch:hover > .roster-clip > .roster-row .people-label:lang(ja) {
+    letter-spacing: 0;
   }
 }
-@keyframes roster-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .roster-row.has-branch.is-open + .roster-branch,
-  .roster-branch.is-open { animation: none; }
+  .roster-branch,
+  .roster-clip > .roster-row,
+  .roster-clip > .roster-row .people-label {
+    transition: none !important;
+  }
+  .roster-clip > .roster-row { transform: none; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .roster-row.has-branch:hover + .roster-branch,
-  .roster-branch:hover { animation: none; }
-}
+
 @media (max-width: 768px) {
-  .roster, .roster-branch { grid-template-columns: 1fr; }
-  .people-h,
-  .roster-row.is-1,
-  .roster-row.is-2,
-  .roster-row.is-3,
-  .roster-row.is-4 { grid-column: 1 / -1; }
-  .roster-row.is-2 { padding-left: 24px; }
-  .roster-row.is-3 { padding-left: 48px; }
-  .roster-row.is-4 { padding-left: 72px; }
+  .people-h, .roster { grid-column: 1 / -1; }
 }
 
 /* ── 연재 목록 ── */
