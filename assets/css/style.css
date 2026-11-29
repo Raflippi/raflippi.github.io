@@ -544,6 +544,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   display: block;
   font-family: var(--serif);
   font-variant-ligatures: no-common-ligatures;
+  transition: color 0.2s ease;
 }
 .roster-row.is-2 {
   --track: 0.06em;
@@ -577,6 +578,11 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   font-weight: 400;
   letter-spacing: var(--track);
   color: var(--muted);
+}
+.roster .roster-row .people-label:hover,
+.roster .roster-row .people-label:focus-visible,
+.roster .roster-row .people-label.is-lit {
+  color: var(--ink);
 }
 .roster-row.has-branch button {
   appearance: none;
@@ -615,8 +621,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .roster-clip > .roster-row .people-label {
   letter-spacing: var(--track-from);
-  transition: letter-spacing 0.42s ease-out;
-  transition-delay: 0s;
+  transition: letter-spacing 0.42s ease-out, color 0.2s ease;
+  transition-delay: 0s, 0s;
 }
 .roster-clip > .roster-row:nth-child(1) { --i: 0; }
 .roster-clip > .roster-row:nth-child(2) { --i: 1; }
@@ -633,7 +639,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.has-branch.is-open + .roster-branch > .roster-clip > .roster-row .people-label,
 .roster-branch.is-open > .roster-clip > .roster-row .people-label {
   letter-spacing: var(--track);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transition-delay: calc(var(--i, 0) * 70ms), 0s;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -648,7 +654,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row .people-label,
   .roster-branch:hover > .roster-clip > .roster-row .people-label {
     letter-spacing: var(--track);
-    transition-delay: calc(var(--i, 0) * 70ms);
+    transition-delay: calc(var(--i, 0) * 70ms), 0s;
   }
 }
 

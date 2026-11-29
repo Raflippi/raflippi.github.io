@@ -230,13 +230,30 @@
         setOpen(row, !row.classList.contains('is-open'));
       });
     });
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var clearLit = function () {
+      roster.querySelectorAll('.is-lit').forEach(function (el) {
+        el.classList.remove('is-lit');
+      });
+    };
+    roster.querySelectorAll('.people-label, .person-name button').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (canHover.matches) return;
+        clearLit();
+        el.classList.add('is-lit');
+      });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       var opens = roster.querySelectorAll('.roster-row.has-branch.is-open');
       if (opens.length) setOpen(opens[opens.length - 1], false);
     });
     document.addEventListener('click', function (e) {
-      if (roster.contains(e.target)) return;
+      if (roster.contains(e.target)) {
+        if (!e.target.closest('.people-label, .person-name')) clearLit();
+        return;
+      }
+      clearLit();
       roster.querySelectorAll('.roster-row.has-branch.is-open').forEach(function (row) {
         setOpen(row, false);
       });
