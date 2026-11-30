@@ -700,25 +700,27 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-row: 1;
   position: relative;
   z-index: 1;
-  height: 48px;
+  width: 100%;
+  aspect-ratio: 8 / 1;
+  height: auto;
   overflow: hidden;
   pointer-events: none;
   clip-path: inset(0 100% 0 0);
   -webkit-clip-path: inset(0 100% 0 0);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.85) 62%, #000 78%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.08) 14%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.85) 62%, #000 78%);
+  /* Fade is done before the knot (midpoint of the 8:1 image) so the knot stays crisp. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
   transition: clip-path 0.46s ease, -webkit-clip-path 0.46s ease;
 }
 .person-emblem img {
   display: block;
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 140%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
-  object-position: 50% 50%;
+  object-fit: fill;
+  object-position: center;
 }
 .roster-row.has-emblem:hover .person-emblem,
 .roster-row.has-emblem:focus-within .person-emblem,
@@ -750,6 +752,14 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 
 @media (max-width: 768px) {
   .people-h, .roster { grid-column: 1 / -1; }
+  /* On a narrow row the name would sit on the knot. Hang the 8:1 flag under the name. */
+  .roster-row.has-emblem {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .roster-row.has-emblem .person-name { grid-column: 1; grid-row: 1; }
+  .person-emblem { grid-column: 1; grid-row: 2; }
+  .roster-row.has-emblem .person-bio { grid-column: 1; grid-row: 3; }
 }
 
 /* ── 연재 목록 ── */
