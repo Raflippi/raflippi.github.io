@@ -718,9 +718,9 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-column: 1 / -1;
   grid-row: 2;
 }
-/* Backdrop height follows the name, then width follows the image ratio. No crop. */
+/* Backdrop starts just before the name and follows the image ratio. No crop. */
 .roster-row.is-1.has-emblem { --emblem-max-h: 40px; }
-.roster-row.is-3.has-emblem { --emblem-max-h: 28px; }
+.roster-row.is-3.has-emblem { --emblem-max-h: 36px; }
 .roster-row.is-4.has-emblem { --emblem-max-h: 24px; }
 .person-emblem-slot {
   display: block;
@@ -737,27 +737,22 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .person-emblem {
   position: absolute;
-  left: 50%;
+  left: -8px;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(0, -50%);
   aspect-ratio: var(--emblem-w, 8) / var(--emblem-h, 1);
-  height: var(--emblem-max-h, 28px);
-  width: calc(var(--emblem-max-h, 28px) * var(--emblem-w, 8) / var(--emblem-h, 1));
+  width: max(
+    calc(200% + 40px),
+    calc(var(--emblem-max-h, 36px) * var(--emblem-w, 8) / var(--emblem-h, 1))
+  );
+  height: auto;
   overflow: visible;
   pointer-events: none;
   opacity: 0.28;
-  /* Soft ends so the lines feel as if they continue past the band. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  /* Faint at the name start, crisp to the right; fade the far edge so lines continue out. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%, #000 88%, transparent 100%);
   transition: opacity 0.28s ease;
-}
-/* Raf's knot sits in the middle of the 8:1 band. Start just before the name
-   so the field wraps the letters and the knot meets the last letter. */
-.roster-row.is-1.has-emblem .person-emblem {
-  left: -8px;
-  transform: translate(0, -50%);
-  width: max(calc(200% + 40px), calc(var(--emblem-max-h, 40px) * var(--emblem-w, 8) / var(--emblem-h, 1)));
-  height: auto;
 }
 .person-emblem img {
   display: block;
