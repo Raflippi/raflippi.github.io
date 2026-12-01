@@ -550,6 +550,17 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .person-name,
 .person-name button { cursor: pointer; }
+.roster-row.is-1 { --name-color: var(--ink); }
+.person-name button {
+  color: var(--name-color, var(--ink));
+  -webkit-text-fill-color: currentColor;
+}
+.people-label,
+.person-name,
+.person-name button,
+.roster-row.has-branch button {
+  -webkit-tap-highlight-color: transparent;
+}
 .roster-row.is-2 {
   --track: 0.06em;
   --track-from: 0.12em;
@@ -589,21 +600,31 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row .people-label:hover,
 .roster-row .people-label:focus,
 .roster-row .people-label:focus-visible,
+.roster-row .people-label:active,
 .roster-row .people-label.is-lit,
 .roster-row.is-2 .people-label:hover,
 .roster-row.is-2 .people-label:focus,
 .roster-row.is-2 .people-label:focus-visible,
+.roster-row.is-2 .people-label:active,
 .roster-row.is-2 .people-label.is-lit,
 .roster-row.is-3 .people-label:hover,
 .roster-row.is-3 .people-label:focus,
 .roster-row.is-3 .people-label:focus-visible,
+.roster-row.is-3 .people-label:active,
 .roster-row.is-3 .people-label.is-lit,
 .roster-row.is-4 .people-label:hover,
 .roster-row.is-4 .people-label:focus,
 .roster-row.is-4 .people-label:focus-visible,
-.roster-row.is-4 .people-label.is-lit {
+.roster-row.is-4 .people-label:active,
+.roster-row.is-4 .people-label.is-lit,
+.roster-row .person-name button:hover,
+.roster-row .person-name button:focus,
+.roster-row .person-name button:focus-visible,
+.roster-row .person-name button:active,
+.roster-row .person-name button.is-lit {
   --name-color: var(--ink);
   color: var(--ink);
+  -webkit-text-fill-color: currentColor;
 }
 .roster-row.has-branch button {
   appearance: none;
@@ -614,6 +635,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   margin: 0;
   cursor: pointer;
   text-align: left;
+  -webkit-tap-highlight-color: transparent;
 }
 .person-name button {
   font: inherit;
@@ -696,27 +718,46 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-column: 1 / -1;
   grid-row: 2;
 }
-/* Lower ranks get a shorter flag, in step with the smaller name. */
-.roster-row.is-3.has-emblem { --emblem-max-h: 72px; padding-top: 8px; padding-bottom: 8px; }
-.roster-row.is-4.has-emblem { --emblem-max-h: 56px; }
-.person-emblem-slot { display: contents; }
-.person-emblem {
-  grid-column: 1 / -1;
+/* Backdrop height follows the name, then width follows the image ratio. No crop. */
+.roster-row.is-1.has-emblem { --emblem-max-h: 40px; }
+.roster-row.is-3.has-emblem { --emblem-max-h: 28px; }
+.roster-row.is-4.has-emblem { --emblem-max-h: 24px; }
+.person-emblem-slot {
+  display: block;
+  grid-column: 1;
   grid-row: 1;
   position: relative;
-  z-index: 1;
-  justify-self: start;
-  aspect-ratio: var(--emblem-w, 8) / var(--emblem-h, 1);
-  width: min(100%, calc(var(--emblem-max-h, 999rem) * var(--emblem-w, 8) / var(--emblem-h, 1)));
-  height: auto;
-  overflow: hidden;
+  align-self: stretch;
+  justify-self: stretch;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  clip-path: inset(0 100% 0 0);
-  -webkit-clip-path: inset(0 100% 0 0);
-  /* Faint at the name, fully crisp before the motif on the right. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
-  transition: clip-path 0.46s ease, -webkit-clip-path 0.46s ease;
+  z-index: 1;
+}
+.person-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: var(--emblem-w, 8) / var(--emblem-h, 1);
+  height: var(--emblem-max-h, 28px);
+  width: calc(var(--emblem-max-h, 28px) * var(--emblem-w, 8) / var(--emblem-h, 1));
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.28;
+  /* Soft ends so the lines feel as if they continue past the band. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  transition: opacity 0.28s ease;
+}
+/* Raf's knot sits in the middle of the 8:1 band. Start just before the name
+   so the field wraps the letters and the knot meets the last letter. */
+.roster-row.is-1.has-emblem .person-emblem {
+  left: -8px;
+  transform: translate(0, -50%);
+  width: max(calc(200% + 40px), calc(var(--emblem-max-h, 40px) * var(--emblem-w, 8) / var(--emblem-h, 1)));
+  height: auto;
 }
 .person-emblem img {
   display: block;
@@ -730,9 +771,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .roster-row.has-emblem:hover .person-emblem,
 .roster-row.has-emblem:focus-within .person-emblem,
-.roster-row.has-emblem.is-open .person-emblem {
-  clip-path: inset(0 0 0 0);
-  -webkit-clip-path: inset(0 0 0 0);
+.roster-row.has-emblem:has(.is-lit) .person-emblem {
+  opacity: 0.78;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -743,67 +783,10 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
     transition: none !important;
   }
   .roster-clip > .roster-row { transform: none; }
-  .person-emblem {
-    clip-path: none;
-    -webkit-clip-path: none;
-    opacity: 0;
-    transition: opacity 0.2s ease !important;
-  }
-  .roster-row.has-emblem:hover .person-emblem,
-  .roster-row.has-emblem:focus-within .person-emblem,
-  .roster-row.has-emblem.is-open .person-emblem {
-    opacity: 1;
-  }
 }
 
 @media (max-width: 768px) {
   .people-h, .roster { grid-column: 1 / -1; }
-  /* Keep the original name rhythm. The flag is overlaid in the leftover
-     column, out of flow, centered on the name line. */
-  .roster-row.has-emblem {
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: center;
-    column-gap: 8px;
-  }
-  .roster-row.is-3.has-emblem {
-    padding-top: 4px;
-    padding-bottom: 4px;
-    --emblem-max-h: 32px;
-  }
-  .roster-row.has-emblem .person-name,
-  .roster-row.has-emblem > .people-label {
-    grid-column: 1;
-    grid-row: 1;
-    position: relative;
-    z-index: 2;
-  }
-  .person-emblem-slot {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    justify-self: stretch;
-    align-self: stretch;
-    width: auto;
-    height: auto;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .person-emblem {
-    grid-column: auto;
-    grid-row: auto;
-    position: absolute;
-    right: 0;
-    left: auto;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-    justify-self: auto;
-    width: min(100%, calc(var(--emblem-max-h, 999rem) * var(--emblem-w, 8) / var(--emblem-h, 1)));
-    height: auto;
-    max-height: var(--emblem-max-h, none);
-  }
-  .roster-row.has-emblem .person-bio { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* ── 연재 목록 ── */
