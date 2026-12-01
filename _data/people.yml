@@ -1,16 +1,27 @@
 # 구성원입니다. 맨 위 칸은 소개 자리가 있습니다. 소개가 비어 있으면 화면에는 자리를 비우지 않습니다.
 # 아래 이름은 members에 적습니다. 이름은 모두 같은 줄에서 시작하며, 아래 단으로 갈수록 작아집니다. 커서를 올리거나 누르면 펼쳐집니다.
-# emblem은 선택입니다. 이미지 경로를 적으면 이름 옆에 휘장처럼 펼쳐집니다. 지금은 Raf Lippi만 있습니다.
+# emblem은 선택입니다. 경로와 원본 픽셀 크기를 적으면 이름 옆에 휘장처럼 펼쳐집니다. 없으면 자리를 비우지 않습니다.
 - name: Raf Lippi
   emblem: /assets/img/emblems/raf-lippi.webp
+  emblem_width: 2400
+  emblem_height: 300
   role:
   bio:
   members:
     - name: KAN
       members:
         - name: VÆZ
+          emblem: /assets/img/emblems/vaez.webp
+          emblem_width: 800
+          emblem_height: 200
         - name: SIN
+          emblem: /assets/img/emblems/sin.webp
+          emblem_width: 800
+          emblem_height: 200
         - name: KAN-RU
+          emblem: /assets/img/emblems/kan-ru.webp
+          emblem_width: 800
+          emblem_height: 200
         - name: HARU
           members:
             - name: つち

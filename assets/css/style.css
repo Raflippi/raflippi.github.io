@@ -681,11 +681,12 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 
 .roster-row.has-emblem {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   position: relative;
 }
-.roster-row.has-emblem .person-name {
+.roster-row.has-emblem .person-name,
+.roster-row.has-emblem > .people-label {
   grid-column: 1;
   grid-row: 1;
   position: relative;
@@ -695,19 +696,23 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-column: 1 / -1;
   grid-row: 2;
 }
+/* Lower ranks get a shorter flag, in step with the smaller name. */
+.roster-row.is-3.has-emblem { --emblem-max-h: 72px; padding-top: 8px; padding-bottom: 8px; }
+.roster-row.is-4.has-emblem { --emblem-max-h: 56px; }
 .person-emblem {
   grid-column: 1 / -1;
   grid-row: 1;
   position: relative;
   z-index: 1;
-  width: 100%;
-  aspect-ratio: 8 / 1;
+  justify-self: start;
+  aspect-ratio: var(--emblem-w, 8) / var(--emblem-h, 1);
+  width: min(100%, calc(var(--emblem-max-h, 999rem) * var(--emblem-w, 8) / var(--emblem-h, 1)));
   height: auto;
   overflow: hidden;
   pointer-events: none;
   clip-path: inset(0 100% 0 0);
   -webkit-clip-path: inset(0 100% 0 0);
-  /* Fade is done before the knot (midpoint of the 8:1 image) so the knot stays crisp. */
+  /* Faint at the name, fully crisp before the motif on the right. */
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
   mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.10) 10%, rgba(0,0,0,0.40) 22%, rgba(0,0,0,0.85) 34%, #000 42%);
   transition: clip-path 0.46s ease, -webkit-clip-path 0.46s ease;
@@ -752,14 +757,21 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 
 @media (max-width: 768px) {
   .people-h, .roster { grid-column: 1 / -1; }
-  /* On a narrow row the name would sit on the knot. Hang the 8:1 flag under the name. */
+  /* Sit the flag beside the name, filling the leftover width. No crop, no overlap. */
   .roster-row.has-emblem {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
   }
-  .roster-row.has-emblem .person-name { grid-column: 1; grid-row: 1; }
-  .person-emblem { grid-column: 1; grid-row: 2; }
-  .roster-row.has-emblem .person-bio { grid-column: 1; grid-row: 3; }
+  .roster-row.has-emblem .person-name,
+  .roster-row.has-emblem > .people-label { grid-column: 1; grid-row: 1; }
+  .person-emblem {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    justify-self: stretch;
+  }
+  .roster-row.has-emblem .person-bio { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* ── 연재 목록 ── */

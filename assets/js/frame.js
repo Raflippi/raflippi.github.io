@@ -213,7 +213,7 @@
       if (branch && branch.classList.contains('roster-branch')) {
         branch.classList.toggle('is-open', on);
         if (!on) {
-          branch.querySelectorAll('.roster-row.has-branch.is-open, .roster-branch.is-open').forEach(function (el) {
+          branch.querySelectorAll('.roster-row.has-branch.is-open, .roster-row.has-emblem.is-open, .roster-branch.is-open').forEach(function (el) {
             el.classList.remove('is-open');
           });
           branch.querySelectorAll('button[aria-expanded="true"]').forEach(function (b) {
@@ -223,6 +223,7 @@
       }
       if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     };
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     roster.querySelectorAll('.roster-row.has-branch').forEach(function (row) {
       var btn = row.querySelector(':scope > button, :scope > .person-name > button');
       if (!btn) return;
@@ -230,7 +231,18 @@
         setOpen(row, !row.classList.contains('is-open'));
       });
     });
-    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    roster.querySelectorAll('.roster-row.has-emblem:not(.has-branch)').forEach(function (row) {
+      var label = row.querySelector(':scope > .people-label, :scope > .person-name');
+      if (!label) return;
+      label.addEventListener('click', function () {
+        if (canHover.matches) return;
+        var on = !row.classList.contains('is-open');
+        roster.querySelectorAll('.roster-row.has-emblem.is-open:not(.has-branch)').forEach(function (other) {
+          if (other !== row) other.classList.remove('is-open');
+        });
+        row.classList.toggle('is-open', on);
+      });
+    });
     var clearLit = function () {
       roster.querySelectorAll('.is-lit').forEach(function (el) {
         el.classList.remove('is-lit');
@@ -260,10 +272,14 @@
     document.addEventListener('click', function (e) {
       if (roster.contains(e.target)) {
         if (!e.target.closest('.people-label, .person-name')) clearLit();
+        var home = e.target.closest('.roster-row');
+        roster.querySelectorAll('.roster-row.has-emblem.is-open:not(.has-branch)').forEach(function (row) {
+          if (row !== home) row.classList.remove('is-open');
+        });
         return;
       }
       clearLit();
-      roster.querySelectorAll('.roster-row.has-branch.is-open').forEach(function (row) {
+      roster.querySelectorAll('.roster-row.has-branch.is-open, .roster-row.has-emblem.is-open').forEach(function (row) {
         setOpen(row, false);
       });
     });
