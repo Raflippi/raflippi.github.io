@@ -699,6 +699,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 /* Lower ranks get a shorter flag, in step with the smaller name. */
 .roster-row.is-3.has-emblem { --emblem-max-h: 72px; padding-top: 8px; padding-bottom: 8px; }
 .roster-row.is-4.has-emblem { --emblem-max-h: 56px; }
+.person-emblem-slot { display: contents; }
 .person-emblem {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -757,19 +758,50 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 
 @media (max-width: 768px) {
   .people-h, .roster { grid-column: 1 / -1; }
-  /* Sit the flag beside the name, filling the leftover width. No crop, no overlap. */
+  /* Keep the original name rhythm. The flag is overlaid in the leftover
+     column, out of flow, centered on the name line. */
   .roster-row.has-emblem {
     grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
     column-gap: 8px;
   }
+  .roster-row.is-3.has-emblem {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    --emblem-max-h: 32px;
+  }
   .roster-row.has-emblem .person-name,
-  .roster-row.has-emblem > .people-label { grid-column: 1; grid-row: 1; }
-  .person-emblem {
+  .roster-row.has-emblem > .people-label {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+  }
+  .person-emblem-slot {
+    display: block;
     grid-column: 2;
     grid-row: 1;
-    width: 100%;
+    position: relative;
     justify-self: stretch;
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .person-emblem {
+    grid-column: auto;
+    grid-row: auto;
+    position: absolute;
+    right: 0;
+    left: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    justify-self: auto;
+    width: min(100%, calc(var(--emblem-max-h, 999rem) * var(--emblem-w, 8) / var(--emblem-h, 1)));
+    height: auto;
+    max-height: var(--emblem-max-h, none);
   }
   .roster-row.has-emblem .person-bio { grid-column: 1 / -1; grid-row: 2; }
 }

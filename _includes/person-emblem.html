@@ -1,5 +1,7 @@
 {% if include.person.emblem %}
-<div class="person-emblem" style="--emblem-w: {{ include.person.emblem_width | default: 8 }}; --emblem-h: {{ include.person.emblem_height | default: 1 }};" aria-hidden="true">
-  <img src="{{ include.person.emblem | relative_url }}" alt="" width="{{ include.person.emblem_width | default: 8 }}" height="{{ include.person.emblem_height | default: 1 }}">
+<div class="person-emblem-slot" style="--emblem-w: {{ include.person.emblem_width | default: 8 }}; --emblem-h: {{ include.person.emblem_height | default: 1 }};" aria-hidden="true">
+  <div class="person-emblem">
+    <img src="{{ include.person.emblem | relative_url }}" alt="" width="{{ include.person.emblem_width | default: 8 }}" height="{{ include.person.emblem_height | default: 1 }}">
+  </div>
 </div>
 {% endif %}
