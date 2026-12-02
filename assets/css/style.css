@@ -720,6 +720,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 /* Backdrop starts just before the name and follows the image ratio. No crop. */
 .roster-row.is-1.has-emblem { --emblem-max-h: 40px; }
+.roster-row.is-2.has-emblem { --emblem-max-h: 36px; }
 .roster-row.is-3.has-emblem { --emblem-max-h: 36px; }
 .roster-row.is-4.has-emblem { --emblem-max-h: 24px; }
 .person-emblem-slot {

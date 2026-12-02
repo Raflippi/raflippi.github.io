@@ -9,15 +9,18 @@
   bio:
   members:
     - name: KAN
+      emblem: /assets/img/emblems/kan.webp
+      emblem_width: 2400
+      emblem_height: 300
       members:
         - name: VÆZ
           emblem: /assets/img/emblems/vaez.webp
-          emblem_width: 800
-          emblem_height: 200
+          emblem_width: 2400
+          emblem_height: 300
         - name: SIN
           emblem: /assets/img/emblems/sin.webp
-          emblem_width: 800
-          emblem_height: 200
+          emblem_width: 2400
+          emblem_height: 300
         - name: KAN-RU
           emblem: /assets/img/emblems/kan-ru.webp
           emblem_width: 800
