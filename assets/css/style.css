@@ -512,6 +512,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .people-sec { padding-top: 8px; padding-bottom: 48px; }
 .people-h {
   grid-column: 2 / span 3;
+  position: relative;
+  z-index: 3;
   margin: 0;
   padding: 24px 0 16px;
   font-family: var(--mono);
@@ -653,6 +655,17 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   transition: grid-template-rows 0.48s ease-out;
 }
 .roster-clip { overflow: hidden; min-height: 0; }
+/* Desktop: room for tall uncropped 8:1 sashes to paint outside the row
+   without shifting the 0fr/1fr reveal or the 32px pitch. */
+@media (min-width: 769px) {
+  .roster-branch.is-open > .roster-clip,
+  .roster-row.has-branch.is-open + .roster-branch > .roster-clip {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    margin-top: -64px;
+    margin-bottom: -64px;
+  }
+}
 .roster-row.has-branch.is-open + .roster-branch,
 .roster-branch.is-open { grid-template-rows: 1fr; }
 .roster-clip > .roster-row {
@@ -687,6 +700,15 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 @media (hover: hover) and (pointer: fine) {
   .roster-row.has-branch:hover + .roster-branch,
   .roster-branch:hover { grid-template-rows: 1fr; }
+  @media (min-width: 769px) {
+    .roster-row.has-branch:hover + .roster-branch > .roster-clip,
+    .roster-branch:hover > .roster-clip {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      margin-top: -64px;
+      margin-bottom: -64px;
+    }
+  }
   .roster-row.has-branch:hover + .roster-branch > .roster-clip > .roster-row,
   .roster-branch:hover > .roster-clip > .roster-row {
     opacity: 1;
@@ -718,7 +740,9 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-column: 1 / -1;
   grid-row: 2;
 }
-/* Backdrop starts just before the name and follows the image ratio. No crop. */
+/* Backdrop starts just before the name and follows the image ratio. No crop.
+   On small screens the sash is sized from the name; on desktop it tracks
+   the roster width so it can run toward the frame's right edge. */
 .roster-row.is-1.has-emblem { --emblem-max-h: 40px; }
 .roster-row.is-2.has-emblem { --emblem-max-h: 36px; }
 .roster-row.is-3.has-emblem { --emblem-max-h: 36px; }
@@ -769,6 +793,21 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.has-emblem:focus-within .person-emblem,
 .roster-row.has-emblem:has(.is-lit) .person-emblem {
   opacity: 0.78;
+}
+
+@media (min-width: 769px) {
+  .person-emblem-slot { grid-column: 1 / -1; }
+  /* Cap is just above the 1440 roster width / 8, so the span wins and
+     Raf's sash can meet the frame edge at ~1133×142. */
+  .roster-row.is-1.has-emblem { --emblem-span: calc(100% + 8px); --emblem-max-h: 144px; }
+  .roster-row.is-2.has-emblem { --emblem-span: 86%; --emblem-max-h: 116px; }
+  .roster-row.is-3.has-emblem { --emblem-span: 72%; --emblem-max-h: 96px; }
+  .person-emblem {
+    width: min(
+      var(--emblem-span, calc(100% + 8px)),
+      calc(var(--emblem-max-h, 144px) * var(--emblem-w, 8) / var(--emblem-h, 1))
+    );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
