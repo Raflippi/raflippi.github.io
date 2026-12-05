@@ -802,6 +802,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .roster-row.is-1.has-emblem { --emblem-span: calc(100% + 8px); --emblem-max-h: 144px; }
   .roster-row.is-2.has-emblem { --emblem-span: 86%; --emblem-max-h: 116px; }
   .roster-row.is-3.has-emblem { --emblem-span: 72%; --emblem-max-h: 96px; }
+  .roster-row.is-4.has-emblem { --emblem-span: 56%; --emblem-max-h: 64px; }
   .person-emblem {
     width: min(
       var(--emblem-span, calc(100% + 8px)),
