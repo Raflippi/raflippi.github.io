@@ -40,3 +40,6 @@
               emblem_width: 2400
               emblem_height: 300
             - name: ◐影
+              emblem: /assets/img/emblems/ying.webp
+              emblem_width: 2400
+              emblem_height: 300
