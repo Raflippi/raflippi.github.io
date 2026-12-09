@@ -811,6 +811,48 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   }
 }
 
+/* #22: keep an emblem band inside its own row (row box = grid area + row padding).
+   The slot is stretched over the row box; the band is centred in it and capped to
+   the row height, with the width following the image ratio (no crop, no squash). */
+@media (min-width: 769px) {
+  /* level 4: つち, and 景·◐影 once they have emblems. Row padding-top 16px. */
+  .roster-row.is-4.has-emblem > .person-emblem-slot {
+    position: absolute;
+    inset: -16px 0 0 0;
+    width: auto;
+    height: auto;
+  }
+  .roster-row.is-4 .person-emblem {
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    transform: none;
+    height: auto;
+    width: auto;
+    max-height: 100%;
+  }
+}
+@media (max-width: 768px) {
+  /* KAN-RU image is 4:1, so its band was taller than its row. Row padding 4px 0. */
+  .roster-row.has-emblem:has(img[src*="kan-ru"]) > .person-emblem-slot {
+    position: absolute;
+    inset: -4px 0 0 0;
+    width: auto;
+    height: auto;
+  }
+  .roster-row:has(img[src*="kan-ru"]) .person-emblem {
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    transform: none;
+    height: auto;
+    width: auto;
+    max-height: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .roster-branch,
   .roster-clip > .roster-row,
