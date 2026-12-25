@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "length": 16000,
+  "photos": [
+    {
+      "id": "coast-01",
+      "src": "/assets/img/sketch/01.webp",
+      "x": 70,
+      "y": 0.16,
+      "w": 300,
+      "rot": -2.5,
+      "caption": "해안의 블루아워",
+      "href": "/낙서가-건축이-되다/해안의-블루아워/"
+    },
+    {
+      "id": "coast-10",
+      "src": "/assets/img/sketch/10.webp",
+      "x": 550,
+      "y": 0.46,
+      "w": 320,
+      "rot": 1.8,
+      "caption": "해안의 블루아워",
+      "href": "/낙서가-건축이-되다/해안의-블루아워/"
+    },
+    {
+      "id": "coast-19",
+      "src": "/assets/img/sketch/19.webp",
+      "x": 1030,
+      "y": 0.14,
+      "w": 340,
+      "rot": -1.2,
+      "caption": "해안의 블루아워",
+      "href": "/낙서가-건축이-되다/해안의-블루아워/"
+    },
+    {
+      "id": "marine-02",
+      "src": "/assets/img/marine-genesis/02.webp",
+      "x": 3550,
+      "y": 0.4,
+      "w": 310,
+      "rot": 2.2,
+      "caption": "마린 제네시스",
+      "href": "/낙서가-건축이-되다/마린-제네시스/"
+    },
+    {
+      "id": "marine-08",
+      "src": "/assets/img/marine-genesis/08.webp",
+      "x": 4030,
+      "y": 0.12,
+      "w": 320,
+      "rot": -2,
+      "caption": "마린 제네시스",
+      "href": "/낙서가-건축이-되다/마린-제네시스/"
+    },
+    {
+      "id": "marine-11",
+      "src": "/assets/img/marine-genesis/11.webp",
+      "x": 4510,
+      "y": 0.44,
+      "w": 330,
+      "rot": 1.4,
+      "caption": "마린 제네시스",
+      "href": "/낙서가-건축이-되다/마린-제네시스/"
+    },
+    {
+      "id": "earth-cover",
+      "src": "/assets/img/earth-museum/cover.webp",
+      "x": 7850,
+      "y": 0.14,
+      "w": 360,
+      "rot": -1.6,
+      "caption": "흙건축 공간박물관",
+      "href": "/기록/흙건축-공간박물관/"
+    },
+    {
+      "id": "earth-rooms",
+      "src": "/assets/img/earth-museum/rooms.webp",
+      "x": 8370,
+      "y": 0.46,
+      "w": 340,
+      "rot": 2.4,
+      "caption": "흙건축 공간박물관",
+      "href": "/기록/흙건축-공간박물관/"
+    },
+    {
+      "id": "earth-panel",
+      "src": "/assets/img/earth-museum/panel.webp",
+      "x": 8870,
+      "y": 0.08,
+      "w": 230,
+      "rot": -0.8,
+      "caption": "흙건축 공간박물관",
+      "href": "/기록/흙건축-공간박물관/"
+    },
+    {
+      "id": "square-cover",
+      "src": "/assets/img/square-dream/cover.webp",
+      "x": 12050,
+      "y": 0.08,
+      "w": 230,
+      "rot": 1.6,
+      "caption": "Square Dream",
+      "href": "/기록/스퀘어-드림/"
+    },
+    {
+      "id": "square-poster",
+      "src": "/assets/img/square-dream/poster.webp",
+      "x": 12470,
+      "y": 0.1,
+      "w": 230,
+      "rot": -2.2,
+      "caption": "Square Dream",
+      "href": "/기록/스퀘어-드림/"
+    }
+  ],
+  "threads": [
+    {
+      "id": "t-coast-1",
+      "a": "coast-01",
+      "b": "coast-10",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-coast-2",
+      "a": "coast-10",
+      "b": "coast-19",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-marine-1",
+      "a": "marine-02",
+      "b": "marine-08",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-marine-2",
+      "a": "marine-08",
+      "b": "marine-11",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-earth-1",
+      "a": "earth-cover",
+      "b": "earth-rooms",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-earth-2",
+      "a": "earth-rooms",
+      "b": "earth-panel",
+      "color": "#a3241c"
+    },
+    {
+      "id": "t-square-1",
+      "a": "square-cover",
+      "b": "square-poster",
+      "color": "#a3241c"
+    }
+  ]
+}

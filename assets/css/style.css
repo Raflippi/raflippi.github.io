@@ -74,7 +74,7 @@ time, .no, .lvl, .site-mark, .name { letter-spacing: 0.04em; }
 .site-mark { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; height: var(--mark); border-right: 1px solid var(--axis); border-bottom: 1px solid var(--axis); }
 .site-mark a { grid-column: 1; display: flex; align-items: center; padding: 0 16px; border-left: 1px solid var(--axis); color: var(--muted); text-decoration: none; }
 .site-mark a:hover { color: var(--ink); }
-.corridor { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: var(--head); border-right: 1px solid var(--axis); }
+.corridor { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: var(--head); border-right: 1px solid var(--axis); }
 .corridor a { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-left: 1px solid var(--axis); text-decoration: none; font-size: 13px; color: var(--muted); }
 .corridor a .no { color: var(--muted); }
 .corridor a:hover, .corridor a[aria-current="page"] { color: var(--ink); }
@@ -242,7 +242,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .site-mark a { grid-column: 1 / -1; }
   .corridor { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
   .corridor a { height: var(--head); border-bottom: 1px solid var(--axis); }
-  .corridor a:nth-child(n+5) { border-bottom: 0; }
+  .corridor a:nth-child(n+7) { border-bottom: 0; }
   .corridor a:hover + a { border-left-color: var(--axis); }
   .lv-datum { left: var(--pad); right: var(--pad); }
   .lv i:nth-child(2) { left: 50%; }

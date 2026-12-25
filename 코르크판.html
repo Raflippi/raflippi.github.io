@@ -1,0 +1,58 @@
+---
+layout: default
+title: 코르크판
+permalink: /코르크판/
+body_class: is-cork
+---
+<link rel="stylesheet" href="{{ '/assets/css/corkboard.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<section class="cork" id="cork" aria-label="코르크판">
+  <h1 class="cork-sr">코르크판</h1>
+  <div class="cork-tools" id="cork-tools" hidden>
+    <div class="cork-tools-row">
+      <label class="cork-btn cork-file">사진 추가<input type="file" id="cork-add" accept="image/*" multiple hidden></label>
+      <button type="button" class="cork-btn" id="cork-link" aria-pressed="false">선 잇기</button>
+      <label class="cork-color">선 색 <input type="color" id="cork-color" value="#a3241c" aria-label="선 색"></label>
+      <button type="button" class="cork-btn" id="cork-unlink" disabled>선 지우기</button>
+      <button type="button" class="cork-btn" id="cork-extend">판 길이 늘리기</button>
+      <button type="button" class="cork-btn" id="cork-undo" disabled>되돌리기</button>
+      <button type="button" class="cork-btn" id="cork-redo" disabled>다시 하기</button>
+      <button type="button" class="cork-btn" id="cork-save">파일로 저장</button>
+      <label class="cork-btn cork-file">불러오기<input type="file" id="cork-load" accept=".json,application/json" hidden></label>
+      <button type="button" class="cork-btn" id="cork-reset">처음 판으로</button>
+    </div>
+    <div class="cork-tools-row cork-sel" id="cork-sel" hidden>
+      <span class="cork-sel-label">고른 사진</span>
+      <label>크기 <input type="range" id="cork-size" min="80" max="900" step="5"></label>
+      <label>기울기 <input type="range" id="cork-rot" min="-20" max="20" step="0.5"></label>
+      <label>짧은 글 <input type="text" id="cork-caption" maxlength="120" placeholder="없으면 비워 두세요"></label>
+      <button type="button" class="cork-btn" id="cork-delete">사진 삭제</button>
+    </div>
+    <p class="cork-note" id="cork-note">편집한 내용은 이 브라우저에만 저장되며, 공개된 판은 바뀌지 않습니다. 사진을 끌어다 놓아도 추가됩니다.</p>
+    <p class="cork-status" id="cork-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="cork-view" id="cork-view" tabindex="0" aria-label="코르크판 보기. 좌우 방향키로 이동합니다.">
+    <div class="cork-board" id="cork-board">
+      <div class="cork-photos" id="cork-photos"></div>
+      <svg class="cork-threads" id="cork-threads" aria-hidden="true"></svg>
+      <div class="cork-pins" id="cork-pins"></div>
+      <div class="cork-end cork-end-start" aria-hidden="true"></div>
+      <div class="cork-end cork-end-finish" aria-hidden="true"></div>
+    </div>
+    <div class="cork-edge cork-edge-left" aria-hidden="true"></div>
+    <div class="cork-edge cork-edge-right" aria-hidden="true"></div>
+    <div class="cork-progress" aria-hidden="true"><i id="cork-progress"></i></div>
+  </div>
+  <div class="cork-drop" id="cork-drop" hidden>여기에 놓으면 사진이 추가됩니다</div>
+</section>
+<dialog class="cork-lightbox" id="cork-lightbox" aria-label="사진 크게 보기">
+  <figure>
+    <img id="cork-lightbox-img" alt="">
+    <figcaption id="cork-lightbox-cap" hidden>
+      <span id="cork-lightbox-text"></span>
+      <a id="cork-lightbox-link" hidden>기록 보기</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="cork-btn cork-lightbox-close" id="cork-lightbox-close">닫기</button>
+</dialog>
+<script type="application/json" id="cork-data">{{ site.data.corkboard | jsonify }}</script>
+<script src="{{ '/assets/js/corkboard.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
