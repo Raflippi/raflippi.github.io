@@ -285,3 +285,15 @@
     });
   }
 })();
+
+/* 연구소 줄: data-lab-url 에 주소가 적히면 그때 링크로 바꾸고 '준비 중' 표시를 거둡니다. */
+(function () {
+  var link = document.querySelector('a.lab-link[data-lab-url]');
+  if (!link) return;
+  var url = (link.getAttribute('data-lab-url') || '').trim();
+  if (!url) return;
+  link.setAttribute('href', url);
+  var sec = link.closest('.lab-sec');
+  var state = sec && sec.querySelector('.lab-state');
+  if (state) state.hidden = true;
+})();
