@@ -286,7 +286,7 @@
   }
 })();
 
-/* Raf Lippi 문양 클릭 연출: 긴 대각 줄 빠짐(겹기) -> 수직 축 재연결 -> 고리 뚝 떨어짐 -> 위아래 색면 분리 및 소개글 */
+/* Raf Lippi 문양 클릭 연출: 상자 감싸는 두 끈 풀기 (대각선 베임 -> 고리 낙하 -> 수직선 위로 빠짐 -> 상자 열림·HARU 소개) */
 (function () {
   var row = document.querySelector('.roster-row.is-raf-row');
   var btn = row && row.querySelector('.raf-emblem-btn');
@@ -310,22 +310,27 @@
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      row.classList.add('is-phase-pull', 'is-phase-drop', 'is-story-open');
+      row.classList.add('is-phase-cut', 'is-phase-drop', 'is-phase-lift', 'is-story-open');
       return;
     }
 
-    /* Phase 1 (0ms): Long diagonal cord pulls out to upper-right */
-    row.classList.add('is-phase-pull');
+    /* Beat 1 (0ms): First strap (diagonal line) pulls upper-right & cuts the thin ring */
+    row.classList.add('is-phase-cut');
 
-    /* Phase 2 (500ms): Cord clears frame -> vertical axis reconnects (재연결) & thin frame drops downward (고리가 뚝 떨어짐) */
+    /* Beat 2 (550ms): Severed ring drops straight downward */
     timers.push(setTimeout(function () {
       row.classList.add('is-phase-drop');
-    }, 500));
+    }, 550));
 
-    /* Phase 3 (760ms): Yellow top & grey bottom split apart vertically + story reveals */
+    /* Beat 3 (950ms): Second strap (vertical line) reconnects & slides straight upward */
+    timers.push(setTimeout(function () {
+      row.classList.add('is-phase-lift');
+    }, 950));
+
+    /* Beat 4 (1450ms): Yellow & grey bands open vertically + HARU's Raf Lippi intro reveals */
     timers.push(setTimeout(function () {
       row.classList.add('is-story-open');
-    }, 760));
+    }, 1450));
   };
 
   var closeStory = function () {
@@ -337,17 +342,20 @@
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      row.classList.remove('is-story-open', 'is-phase-drop', 'is-phase-pull');
+      row.classList.remove('is-story-open', 'is-phase-lift', 'is-phase-drop', 'is-phase-cut');
       return;
     }
 
     row.classList.remove('is-story-open');
     timers.push(setTimeout(function () {
-      row.classList.remove('is-phase-drop');
-    }, 240));
+      row.classList.remove('is-phase-lift');
+    }, 220));
     timers.push(setTimeout(function () {
-      row.classList.remove('is-phase-pull');
+      row.classList.remove('is-phase-drop');
     }, 460));
+    timers.push(setTimeout(function () {
+      row.classList.remove('is-phase-cut');
+    }, 680));
   };
 
   btn.addEventListener('click', function (e) {
@@ -369,7 +377,7 @@
   });
 })();
 
-/* 연구소 줄: RAFLIPPI LAB 연결 및 3블록 -> 흑/적 체크보드 확장 -> 한 블록으로 축소 반복 프랙탈 전환 */
+/* 연구소 줄: RAFLIPPI LAB 연결 및 여유로운 템포의 4단계(아이콘 분리 -> 3블록 -> 체크보드 -> 프랙탈 축소) 전환 */
 (function () {
   var triggers = Array.prototype.slice.call(
     document.querySelectorAll('a.lab-link[data-lab-url], a.lab-emblem-trigger[data-lab-url]')
@@ -450,7 +458,6 @@
     overlay.style.setProperty('--dx0', dx0 + 'px');
     overlay.style.setProperty('--dy0', dy0 + 'px');
 
-    /* Stage 1 & 2: 3 pieces [ BLACK ] [ RED-ORANGE ] [ BLACK ] */
     var triad = document.createElement('div');
     triad.className = 'lab-triad';
     [
@@ -464,53 +471,48 @@
     });
     overlay.appendChild(triad);
 
-    /* Stage 3: Primary alternating BLACK / RED-ORANGE checkerboard */
-    var primaryLayer = buildCheckerLayer('is-primary', true, 54);
+    /* Unhurried ring stagger: 115ms per ring for primary, 82ms per ring for outer fractal layer */
+    var primaryLayer = buildCheckerLayer('is-primary', true, 115);
     overlay.appendChild(primaryLayer);
 
-    /* Stage 4: Outer checkerboard that radiates out while primary shrinks into 1 center block */
-    var outerLayer = buildCheckerLayer('is-outer', false, 44);
+    var outerLayer = buildCheckerLayer('is-outer', false, 82);
     overlay.appendChild(outerLayer);
 
     document.body.appendChild(overlay);
 
-    var runFractalCycle = function () {
-      overlay.classList.add('is-stage-fractal');
-      primaryLayer.classList.add('is-shrinking');
-      activeTimers.push(setTimeout(function () {
-        outerLayer.classList.add('is-filled');
-      }, 60));
-    };
-
     requestAnimationFrame(function () {
-      /* 0ms: Fade in clean paper backdrop & stacked 3 layers */
-      overlay.classList.add('is-active');
+      /* 0ms: Paper backdrop fades in & 3-layer stacked isometric icon glides to center */
+      overlay.classList.add('is-active', 'is-stage-icon');
 
-      /* 80ms (Stage 1): 3 isometric layers peel apart into 3 diamonds */
+      /* 320ms (Stage 1): 3 stacked isometric layers peel apart slowly left / center / right */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-peel');
-      }, 80));
+      }, 320));
 
-      /* 260ms (Stage 2): Snap into crisp horizontal [ BLACK ] [ RED-ORANGE ] [ BLACK ] triad */
+      /* 780ms (Stage 2): Flatten into crisp [ BLACK ] [ RED-ORANGE ] [ BLACK ] triad and hold cleanly */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-triad');
-      }, 260));
+      }, 780));
 
-      /* 480ms (Stage 3): Alternating BLACK / RED-ORANGE checkerboard radiates outward to fill viewport */
+      /* 1360ms (Stage 3): Calmly radiate alternating BLACK / RED-ORANGE checkerboard outward */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-checker');
         primaryLayer.classList.add('is-filled');
-      }, 480));
+      }, 1360));
 
-      /* 960ms (Stage 4): Full-screen checkerboard shrinks into 1 single center block while new outer checkerboard radiates out! */
+      /* 2320ms (Stage 4): Full checkerboard smoothly shrinks into 1 center block while new outer checkerboard fills around it */
       activeTimers.push(setTimeout(function () {
-        runFractalCycle();
-      }, 960));
+        overlay.classList.add('is-stage-fractal');
+        primaryLayer.classList.add('is-shrinking');
+        activeTimers.push(setTimeout(function () {
+          outerLayer.classList.add('is-filled');
+        }, 90));
+      }, 2320));
 
-      /* 1540ms: Navigate seamlessly into RAFLIPPI LAB's matching checkerboard entry curtain */
+      /* 3220ms: Navigate smoothly into RAFLIPPI LAB's matching checkerboard entry curtain */
       activeTimers.push(setTimeout(function () {
         window.location.href = targetUrl;
-      }, 1540));
+      }, 3220));
     });
   };
 

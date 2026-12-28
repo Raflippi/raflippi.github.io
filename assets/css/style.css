@@ -931,7 +931,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .seq-nav-prev, .seq-nav-index, .seq-nav-next { justify-self: start; text-align: left; }
 }
 
-/* ── Animation 1: Raf Lippi 문양 클릭 연출 (긴 줄 빠짐 -> 축 재연결 -> 고리 뚝 떨어짐 -> 상하 분리·소개글) ── */
+/* ── Animation 1: Raf Lippi 문양 클릭 연출 (상자 감싸는 두 끈을 풀고 여는 4박자 감성) ── */
 .person-emblem-slot.is-raf-slot {
   pointer-events: none;
 }
@@ -964,58 +964,87 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row .raf-emblem-btn:hover {
   opacity: 0.88;
 }
-.roster-row.is-raf-row.is-phase-pull .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-cut .raf-emblem-btn,
 .roster-row.is-raf-row.is-phase-drop .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-lift .raf-emblem-btn,
 .roster-row.is-raf-row.is-story-open .raf-emblem-btn {
   opacity: 0.94;
 }
 
-/* Phase 1: Long diagonal cord glides smoothly upper-right along exact diagonal (-7.125deg, vector 2400,-300) */
+/* Beat 1 (0–550ms): First strap (long diagonal line) pulls upper-right, slicing/unfastening the ring */
 .raf-long-cord-group {
   transform: translate(0px, 0px);
   transition: transform 0.56s cubic-bezier(0.32, 0.04, 0.22, 1);
   will-change: transform;
 }
-.roster-row.is-raf-row.is-phase-pull .raf-long-cord-group,
+.roster-row.is-raf-row.is-phase-cut .raf-long-cord-group,
 .roster-row.is-raf-row.is-phase-drop .raf-long-cord-group,
+.roster-row.is-raf-row.is-phase-lift .raf-long-cord-group,
 .roster-row.is-raf-row.is-story-open .raf-long-cord-group {
   transform: translate(4680px, -585px);
 }
+.raf-ring-upper,
+.raf-ring-lower {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+  will-change: transform;
+}
+/* Visible clean cut along the diagonal seam (고리가 베여서 끊김) */
+.roster-row.is-raf-row.is-phase-cut .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-drop .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-lift .raf-ring-upper,
+.roster-row.is-raf-row.is-story-open .raf-ring-upper {
+  transform: translate(-5px, -11px) rotate(-4deg);
+}
+.roster-row.is-raf-row.is-phase-cut .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-drop .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-lift .raf-ring-lower,
+.roster-row.is-raf-row.is-story-open .raf-ring-lower {
+  transform: translate(5px, 11px) rotate(4deg);
+}
 
-/* Phase 2A: Vertical axis center bridge snaps shut (재연결) once cord clears the frame */
+/* Beat 2 (550–950ms): Severed ring drops straight downward with gravity (고리가 뚝 떨어짐) */
+.raf-frame-drop {
+  transform: translateY(0px);
+  opacity: 1;
+  transition: transform 0.40s cubic-bezier(0.55, 0.05, 0.9, 0.35), opacity 0.28s ease 0.16s;
+  will-change: transform, opacity;
+}
+.roster-row.is-raf-row.is-phase-drop .raf-frame-drop,
+.roster-row.is-raf-row.is-phase-lift .raf-frame-drop,
+.roster-row.is-raf-row.is-story-open .raf-frame-drop {
+  transform: translateY(235px);
+  opacity: 0;
+}
+
+/* Beat 3 (950–1450ms): Second strap (vertical black line) reconnects & slides STRAIGHT UPWARD out of the top */
 .raf-axis-bridge {
   transform-box: fill-box;
   transform-origin: center;
   transform: scaleY(0);
   opacity: 0;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.10s ease;
 }
-.roster-row.is-raf-row.is-phase-drop .raf-axis-bridge,
+.roster-row.is-raf-row.is-phase-lift .raf-axis-bridge,
 .roster-row.is-raf-row.is-story-open .raf-axis-bridge {
   transform: scaleY(1);
   opacity: 1;
 }
-
-/* Phase 2B: Thin frame drops straight downward with gravity once the pin cord is gone (고리가 뚝 떨어짐) */
-.raf-frame-drop {
+.raf-axis-lift {
   transform: translateY(0px);
   opacity: 1;
-  transition: transform 0.38s cubic-bezier(0.55, 0.05, 0.9, 0.35), opacity 0.28s ease 0.14s;
+  transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1) 0.08s, opacity 0.22s ease 0.34s;
   will-change: transform, opacity;
 }
-.roster-row.is-raf-row.is-phase-drop .raf-frame-drop,
-.roster-row.is-raf-row.is-story-open .raf-frame-drop {
-  transform: translateY(230px);
+.roster-row.is-raf-row.is-phase-lift .raf-axis-lift,
+.roster-row.is-raf-row.is-story-open .raf-axis-lift {
+  transform: translateY(-330px);
   opacity: 0;
 }
 
-/* Phase 3: Yellow top & grey bottom bands part vertically + axis fades subtly */
+/* Beat 4 (1450ms+): Unwrapped box opens -> yellow top & grey bottom part vertically, revealing HARU's intro */
 .raf-band-top,
 .raf-band-bottom {
-  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
-}
-.raf-axis {
-  transition: opacity 0.32s ease;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
 }
 .roster-row.is-raf-row.is-story-open .raf-band-top {
   transform: translateY(-92px);
@@ -1025,17 +1054,13 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   transform: translateY(92px);
   opacity: 0.22;
 }
-.roster-row.is-raf-row.is-story-open .raf-axis {
-  opacity: 0.28;
-}
 
-/* Phase 3 & 4: Split container with golden-yellow top bar & cool-grey bottom bar framing Raf Lippi's intro */
 .raf-story-wrap {
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.50s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .roster-row.is-raf-row.is-story-open .raf-story-wrap {
   grid-template-rows: 1fr;
@@ -1055,7 +1080,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   transform: scaleX(0.32);
   transform-origin: left center;
   opacity: 0;
-  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.32s ease 0.06s;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.34s ease 0.06s;
 }
 .raf-split-bar.is-top {
   background: #f9c308;
@@ -1075,7 +1100,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   color: var(--ink);
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.38s ease 0.18s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  transition: opacity 0.40s ease 0.18s, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
 }
 .roster-row.is-raf-row.is-story-open .raf-story-body {
   opacity: 1;
@@ -1095,6 +1120,19 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 .raf-story-body p:last-of-type {
   margin-bottom: 18px;
+}
+.raf-story-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.raf-story-sign {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.10em;
+  color: var(--muted);
 }
 .raf-story-close {
   appearance: none;
@@ -1117,7 +1155,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   border-bottom-color: var(--ink);
 }
 
-/* ── Animation 2: RAFLIPPI LAB 4-Stage Fractal Checkerboard Transition ── */
+/* ── Animation 2: RAFLIPPI LAB Unhurried 4-Stage Icon-Peel -> 3-Blocks -> Checkerboard -> Fractal (~3.2s) ── */
 .lab-emblem-slot {
   pointer-events: none;
 }
@@ -1142,13 +1180,13 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   pointer-events: all;
   overflow: hidden;
   background: rgba(249, 249, 246, 0);
-  transition: background 0.22s ease;
+  transition: background 0.36s ease;
 }
 .lab-warp-overlay.is-active {
   background: #f9f9f6;
 }
 
-/* Stage 1 & 2: 3 stacked isometric layers peel apart -> [ BLACK ] [ RED-ORANGE ] [ BLACK ] */
+/* Stage 1 & 2: 3 actual stacked isometric layers -> peel apart slowly -> flatten into [ BLACK ] [ RED-ORANGE ] [ BLACK ] */
 .lab-triad {
   position: fixed;
   inset: 0;
@@ -1167,53 +1205,65 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.16s ease;
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
 }
 .lab-triad-piece.is-red {
   background: #ec491d;
 }
-/* Initial stacked isometric diamond look (Image 2) */
+/* Initial position: exact stacked 3-layer isometric diamond at clicked origin */
 .lab-triad-piece.is-left {
-  transform: translate(var(--dx0, 0px), calc(var(--dy0, 0px) - 14px)) rotate(45deg) scale(0.36);
+  z-index: 3;
+  transform: translate(var(--dx0, 0px), calc(var(--dy0, 0px) - 20px)) scale(0.42, 0.24) rotate(45deg);
 }
 .lab-triad-piece.is-center {
-  transform: translate(var(--dx0, 0px), var(--dy0, 0px)) rotate(45deg) scale(0.36);
+  z-index: 2;
+  transform: translate(var(--dx0, 0px), var(--dy0, 0px)) scale(0.42, 0.24) rotate(45deg);
 }
 .lab-triad-piece.is-right {
-  transform: translate(var(--dx0, 0px), calc(var(--dy0, 0px) + 14px)) rotate(45deg) scale(0.36);
+  z-index: 1;
+  transform: translate(var(--dx0, 0px), calc(var(--dy0, 0px) + 20px)) scale(0.42, 0.24) rotate(45deg);
 }
+/* Stage 1A (0–320ms): Glide to center and enlarge as unmistakable 3-layer stacked isometric icon */
 .lab-warp-overlay.is-active .lab-triad-piece {
   opacity: 1;
 }
-/* Stage 1: peel into 3 separated diamonds side-by-side */
+.lab-warp-overlay.is-stage-icon .lab-triad-piece.is-left {
+  transform: translate(0px, -28px) scale(0.76, 0.44) rotate(45deg);
+}
+.lab-warp-overlay.is-stage-icon .lab-triad-piece.is-center {
+  transform: translate(0px, 0px) scale(0.76, 0.44) rotate(45deg);
+}
+.lab-warp-overlay.is-stage-icon .lab-triad-piece.is-right {
+  transform: translate(0px, 28px) scale(0.76, 0.44) rotate(45deg);
+}
+/* Stage 1B (320–780ms): Peel the 3 isometric layers apart horizontally (BLACK | RED-ORANGE | BLACK) */
 .lab-warp-overlay.is-stage-peel .lab-triad-piece.is-left {
-  transform: translate(calc(-100% - 14px), 0px) rotate(45deg) scale(0.56);
+  transform: translate(calc(-100% - 26px), 0px) scale(0.72, 0.48) rotate(45deg);
 }
 .lab-warp-overlay.is-stage-peel .lab-triad-piece.is-center {
-  transform: translate(0px, 0px) rotate(45deg) scale(0.56);
+  transform: translate(0px, 0px) scale(0.72, 0.48) rotate(45deg);
 }
 .lab-warp-overlay.is-stage-peel .lab-triad-piece.is-right {
-  transform: translate(calc(100% + 14px), 0px) rotate(45deg) scale(0.56);
+  transform: translate(calc(100% + 26px), 0px) scale(0.72, 0.48) rotate(45deg);
 }
-/* Stage 2: snap into bold horizontal triad [ BLACK ] [ RED-ORANGE ] [ BLACK ] (Image 5) */
+/* Stage 2 (780–1360ms): Flatten into crisp horizontal triad [ BLACK ] [ RED-ORANGE ] [ BLACK ] and hold */
 .lab-warp-overlay.is-stage-triad .lab-triad-piece.is-left {
-  transform: translate(calc(-100% - 8px), 0px) rotate(0deg) scale(1);
+  transform: translate(calc(-100% - 8px), 0px) scale(1, 1) rotate(0deg);
 }
 .lab-warp-overlay.is-stage-triad .lab-triad-piece.is-center {
-  transform: translate(0px, 0px) rotate(0deg) scale(1);
+  transform: translate(0px, 0px) scale(1, 1) rotate(0deg);
 }
 .lab-warp-overlay.is-stage-triad .lab-triad-piece.is-right {
-  transform: translate(calc(100% + 8px), 0px) rotate(0deg) scale(1);
+  transform: translate(calc(100% + 8px), 0px) scale(1, 1) rotate(0deg);
 }
-/* Once checkerboard takes over, hide triad cleanly */
 .lab-warp-overlay.is-stage-checker .lab-triad,
 .lab-warp-overlay.is-stage-fractal .lab-triad {
   opacity: 0;
-  transition: opacity 0.08s linear;
+  transition: opacity 0.12s linear;
 }
 
-/* Stage 3 & 4: Alternating BLACK / RED-ORANGE Checkerboard + Recursive Fractal Shrink Layer */
+/* Stage 3 & 4: Alternating BLACK / RED-ORANGE Checkerboard + Recursive Fractal Shrink */
 .lab-checker-layer {
   position: fixed;
   inset: 0;
@@ -1240,8 +1290,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
-    opacity 0.16s ease var(--d, 0ms);
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    opacity 0.24s ease var(--d, 0ms);
 }
 .lab-checker-tile.is-black {
   background: #161616;
@@ -1257,9 +1307,9 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   opacity: 1;
 }
 
-/* Fractal shrink: entire full-screen checkerboard zooms down into ONE single center block! */
+/* Stage 4: Entire full-screen checkerboard smoothly shrinks into ONE single center block! */
 .lab-checker-layer.is-shrinking {
-  transition: transform 0.52s cubic-bezier(0.32, 0.04, 0.2, 1);
+  transition: transform 0.72s cubic-bezier(0.32, 0.04, 0.2, 1);
   transform: scale(calc(1 / 9), calc(1 / 5));
 }
 
@@ -1283,11 +1333,13 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 
 @media (prefers-reduced-motion: reduce) {
   .raf-long-cord-group,
-  .raf-axis-bridge,
+  .raf-ring-upper,
+  .raf-ring-lower,
   .raf-frame-drop,
+  .raf-axis-bridge,
+  .raf-axis-lift,
   .raf-band-top,
   .raf-band-bottom,
-  .raf-axis,
   .raf-story-wrap,
   .raf-split-bar,
   .raf-story-body,
