@@ -286,14 +286,158 @@
   }
 })();
 
-/* 연구소 줄: data-lab-url 에 주소가 적히면 그때 링크로 바꾸고 '준비 중' 표시를 거둡니다. */
+/* Raf Lippi 문양 클릭 연출: 고리 분해 -> 줄 풀림 -> 위아래 색면 분리 -> 소개 글 전개 */
 (function () {
-  var link = document.querySelector('a.lab-link[data-lab-url]');
-  if (!link) return;
-  var url = (link.getAttribute('data-lab-url') || '').trim();
-  if (!url) return;
-  link.setAttribute('href', url);
-  var sec = link.closest('.lab-sec');
+  var row = document.querySelector('.roster-row.is-raf-row');
+  var btn = row && row.querySelector('.raf-emblem-btn');
+  var story = row && row.querySelector('#raf-story');
+  var closeBtn = row && row.querySelector('.raf-story-close');
+  if (!row || !btn || !story) return;
+
+  var setStoryOpen = function (open) {
+    row.classList.toggle('is-story-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Raf Lippi 문양 닫기' : 'Raf Lippi 문양 열기');
+    story.setAttribute('aria-hidden', open ? 'false' : 'true');
+  };
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setStoryOpen(!row.classList.contains('is-story-open'));
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setStoryOpen(false);
+      btn.focus();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && row.classList.contains('is-story-open')) {
+      setStoryOpen(false);
+    }
+  });
+})();
+
+/* 연구소 줄: RAFLIPPI LAB 연결 및 3 -> 9 -> 27 블록 확장 전환 연출 */
+(function () {
+  var triggers = Array.prototype.slice.call(
+    document.querySelectorAll('a.lab-link[data-lab-url], a.lab-emblem-trigger[data-lab-url]')
+  );
+  if (!triggers.length) return;
+
+  var buildTargetUrl = function (raw) {
+    var base = (raw || '').trim();
+    if (!base) return '';
+    return base + (base.indexOf('?') === -1 ? '?from=office' : '&from=office');
+  };
+
+  triggers.forEach(function (el) {
+    var url = buildTargetUrl(el.getAttribute('data-lab-url'));
+    if (!url) return;
+    el.setAttribute('href', url);
+  });
+
+  var sec = document.querySelector('.lab-sec');
   var state = sec && sec.querySelector('.lab-state');
   if (state) state.hidden = true;
+
+  var cleanupOverlay = function () {
+    var existing = document.getElementById('lab-warp-overlay');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  };
+
+  window.addEventListener('pageshow', cleanupOverlay);
+
+  var launchTransition = function (targetUrl, originX, originY) {
+    cleanupOverlay();
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      window.location.href = targetUrl.replace(/[?&]from=office/, '');
+      return;
+    }
+
+    var overlay = document.createElement('div');
+    overlay.id = 'lab-warp-overlay';
+    overlay.className = 'lab-warp-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.style.setProperty('--ox', Math.round(originX) + 'px');
+    overlay.style.setProperty('--oy', Math.round(originY) + 'px');
+
+    var icon = document.createElement('div');
+    icon.className = 'lab-warp-icon';
+    icon.innerHTML =
+      '<svg viewBox="0 0 40 38" width="64" height="60" aria-hidden="true">' +
+      '<path d="M0 10L20 0L40 10L20 20Z M0 24L20 34L40 24V28L20 38L0 28Z" fill="#1c1a19"/>' +
+      '<path d="M0 15L20 25L40 15V20L20 30L0 20Z" fill="#ec491d"/>' +
+      '</svg>';
+    overlay.appendChild(icon);
+
+    /* Stage 1: 3 blocks */
+    var s3 = document.createElement('div');
+    s3.className = 'lab-warp-stage lab-stage-3';
+    ['', 'is-fire', 'is-peach'].forEach(function (cls) {
+      var b = document.createElement('span');
+      b.className = 'lab-warp-block' + (cls ? ' ' + cls : '');
+      s3.appendChild(b);
+    });
+    overlay.appendChild(s3);
+
+    /* Stage 2: 9 blocks (3x3) */
+    var s9 = document.createElement('div');
+    s9.className = 'lab-warp-stage lab-stage-9';
+    for (var j = 0; j < 9; j++) {
+      var b9 = document.createElement('span');
+      var cls9 = j === 4 ? ' is-fire' : (j % 2 === 1 ? ' is-peach' : '');
+      b9.className = 'lab-warp-block' + cls9;
+      s9.appendChild(b9);
+    }
+    overlay.appendChild(s9);
+
+    /* Stage 3: 27 blocks (9x3 desktop / 3x9 mobile) filling 100% of viewport */
+    var s27 = document.createElement('div');
+    s27.className = 'lab-warp-stage lab-stage-27';
+    var isMobile = window.innerWidth <= 768;
+    var cols = isMobile ? 3 : 9;
+    var rows = isMobile ? 9 : 3;
+    var cx = (cols - 1) / 2;
+    var cy = (rows - 1) / 2;
+    for (var k = 0; k < 27; k++) {
+      var b27 = document.createElement('span');
+      var col = k % cols;
+      var row = Math.floor(k / cols);
+      var dist = Math.hypot(col - cx, row - cy);
+      var isCore = isMobile ? (col === 1 && row >= 3 && row <= 5) : (row === 1 && col >= 3 && col <= 5);
+      b27.className = 'lab-warp-block' + (isCore ? ' is-fire' : '');
+      b27.style.setProperty('--d', Math.round(dist * 34) + 'ms');
+      s27.appendChild(b27);
+    }
+    overlay.appendChild(s27);
+
+    document.body.appendChild(overlay);
+
+    requestAnimationFrame(function () {
+      overlay.classList.add('is-active');
+      setTimeout(function () { overlay.classList.add('is-stage-3'); }, 140);
+      setTimeout(function () { overlay.classList.add('is-stage-9'); }, 380);
+      setTimeout(function () { overlay.classList.add('is-stage-27'); }, 640);
+      setTimeout(function () { window.location.href = targetUrl; }, 1000);
+    });
+  };
+
+  triggers.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var targetUrl = el.getAttribute('href');
+      if (!targetUrl) return;
+      e.preventDefault();
+      var rect = el.getBoundingClientRect();
+      var ox = e.clientX || (rect.left + rect.width / 2);
+      var oy = e.clientY || (rect.top + rect.height / 2);
+      launchTransition(targetUrl, ox, oy);
+    });
+  });
 })();

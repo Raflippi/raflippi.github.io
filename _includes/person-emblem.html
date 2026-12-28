@@ -1,7 +1,38 @@
 {% if include.person.emblem %}
+{% if include.person.name == 'Raf Lippi' %}
+<div class="person-emblem-slot is-raf-slot" style="--emblem-w: {{ include.person.emblem_width | default: 8 }}; --emblem-h: {{ include.person.emblem_height | default: 1 }};">
+  <button type="button" class="person-emblem raf-emblem-btn" aria-expanded="false" aria-controls="raf-story" aria-label="Raf Lippi 문양 열기">
+    <svg class="raf-emblem-svg" viewBox="0 0 2400 300" preserveAspectRatio="none" width="2400" height="300" aria-hidden="true">
+      <g class="raf-band-top">
+        <rect x="0" y="0" width="2400" height="150" fill="#f9c308"/>
+      </g>
+      <g class="raf-band-bottom">
+        <rect x="0" y="150" width="2400" height="150" fill="#bebebc"/>
+      </g>
+      <g class="raf-cords" fill="none" stroke="#121212" stroke-width="18">
+        <path class="raf-cord raf-cord-diag-l" pathLength="100" d="M0 300 L1116 160.5"/>
+        <path class="raf-cord raf-cord-diag-r" pathLength="100" d="M1284 139.5 L2400 0"/>
+        <path class="raf-cord raf-cord-vert-t" pathLength="100" d="M1182 0 L1196 124"/>
+        <path class="raf-cord raf-cord-vert-b" pathLength="100" d="M1204 176 L1218 300"/>
+      </g>
+      <g class="raf-ring" transform="translate(1200 150) rotate(-7)" fill="none" stroke="#121212" stroke-width="18" stroke-linecap="square">
+        <g class="raf-ring-left">
+          <path d="M-22 -64 H-64 V64 H-22"/>
+          <line x1="-38" y1="0" x2="-3" y2="0"/>
+        </g>
+        <g class="raf-ring-right">
+          <path d="M22 -64 H64 V64 H22"/>
+          <line x1="3" y1="0" x2="38" y2="0"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>
+{% else %}
 <div class="person-emblem-slot" style="--emblem-w: {{ include.person.emblem_width | default: 8 }}; --emblem-h: {{ include.person.emblem_height | default: 1 }};" aria-hidden="true">
   <div class="person-emblem">
     <img src="{{ include.person.emblem | relative_url }}" alt="" width="{{ include.person.emblem_width | default: 8 }}" height="{{ include.person.emblem_height | default: 1 }}">
   </div>
 </div>
+{% endif %}
 {% endif %}

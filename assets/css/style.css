@@ -930,3 +930,365 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .seq-nav { grid-template-columns: 1fr; gap: 8px; }
   .seq-nav-prev, .seq-nav-index, .seq-nav-next { justify-self: start; text-align: left; }
 }
+
+/* ── Animation 1: Raf Lippi 문양 클릭 분해·전개 연출 ── */
+.person-emblem-slot.is-raf-slot {
+  pointer-events: none;
+}
+.raf-emblem-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 1;
+}
+.raf-emblem-btn:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+.raf-emblem-svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.roster-row.is-raf-row .person-name {
+  z-index: 3;
+}
+.roster-row.is-raf-row .raf-emblem-btn:hover {
+  opacity: 0.88;
+}
+.roster-row.is-raf-row.is-story-open .raf-emblem-btn {
+  opacity: 0.92;
+}
+.raf-ring-left,
+.raf-ring-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.raf-cord {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.44s cubic-bezier(0.4, 0, 0.2, 1) 0.16s, opacity 0.24s ease 0.38s;
+}
+.raf-band-top,
+.raf-band-bottom {
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.38s, opacity 0.32s ease 0.48s;
+}
+
+/* Open state: Phase 1 ring breaks into 2 -> Phase 2 cord unspools in one direction -> Phase 3 yellow/grey bands part vertically */
+.roster-row.is-raf-row.is-story-open .raf-ring-left {
+  transform: translate(-54px, -24px) rotate(-28deg);
+  opacity: 0;
+}
+.roster-row.is-raf-row.is-story-open .raf-ring-right {
+  transform: translate(54px, 24px) rotate(26deg);
+  opacity: 0;
+}
+.roster-row.is-raf-row.is-story-open .raf-cord-diag-l,
+.roster-row.is-raf-row.is-story-open .raf-cord-diag-r {
+  stroke-dashoffset: -100;
+  opacity: 0;
+}
+.roster-row.is-raf-row.is-story-open .raf-cord-vert-t {
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+.roster-row.is-raf-row.is-story-open .raf-cord-vert-b {
+  stroke-dashoffset: -100;
+  opacity: 0;
+}
+.roster-row.is-raf-row.is-story-open .raf-band-top {
+  transform: translateY(-92px);
+  opacity: 0.25;
+}
+.roster-row.is-raf-row.is-story-open .raf-band-bottom {
+  transform: translateY(92px);
+  opacity: 0.25;
+}
+
+/* Phase 3 & 4: Split container with golden-yellow top band & cool-grey bottom band framing Raf Lippi's intro */
+.raf-story-wrap {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.40s;
+}
+.roster-row.is-raf-row.is-story-open .raf-story-wrap {
+  grid-template-rows: 1fr;
+}
+.raf-story-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+.raf-story-shell {
+  margin-top: 20px;
+  max-width: 680px;
+  background: var(--paper);
+}
+.raf-split-bar {
+  height: 12px;
+  width: 100%;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.42s, opacity 0.34s ease 0.42s;
+}
+.raf-split-bar.is-top {
+  background: #f9c308;
+}
+.raf-split-bar.is-bottom {
+  background: #bebebc;
+}
+.roster-row.is-raf-row.is-story-open .raf-split-bar {
+  transform: scaleX(1);
+  opacity: 1;
+}
+.raf-story-body {
+  padding: 24px 0 22px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 30px;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.42s ease 0.62s, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.62s;
+}
+.roster-row.is-raf-row.is-story-open .raf-story-body {
+  opacity: 1;
+  transform: none;
+}
+.raf-story-kicker {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.raf-story-body p {
+  margin: 0 0 12px;
+  word-break: keep-all;
+}
+.raf-story-body p:last-of-type {
+  margin-bottom: 18px;
+}
+.raf-story-close {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.raf-story-close:hover,
+.raf-story-close:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ── Animation 2: RAFLIPPI LAB 연구소 클릭 & 3 → 9 → 27 블록 확장 전환 ── */
+.lab-emblem-slot {
+  pointer-events: none;
+}
+.lab-emblem-trigger {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+}
+.lab-emblem-trigger:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+.lab-row .lab-name {
+  z-index: 3;
+}
+
+.lab-warp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+  overflow: hidden;
+  background: rgba(249, 249, 246, 0);
+  transition: background 0.26s ease;
+}
+.lab-warp-overlay.is-active {
+  background: rgba(249, 249, 246, 0.72);
+}
+.lab-warp-overlay.is-stage-27 {
+  background: #1c1a19;
+}
+
+/* Stage 0: 3-box isometric icon anchor */
+.lab-warp-icon {
+  position: fixed;
+  left: var(--ox, 50vw);
+  top: var(--oy, 50vh);
+  width: 64px;
+  height: 60px;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 1;
+  transition:
+    left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+  z-index: 4;
+}
+.lab-warp-overlay.is-active .lab-warp-icon {
+  left: 50vw;
+  top: 50vh;
+  transform: translate(-50%, -50%) scale(1.65);
+}
+.lab-warp-overlay.is-stage-3 .lab-warp-icon,
+.lab-warp-overlay.is-stage-9 .lab-warp-icon,
+.lab-warp-overlay.is-stage-27 .lab-warp-icon {
+  transform: translate(-50%, -50%) scale(2.4);
+  opacity: 0;
+}
+
+/* Shared grid stages: 3 -> 9 -> 27 blocks */
+.lab-warp-stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  pointer-events: none;
+}
+
+/* Stage 1: 3 blocks */
+.lab-stage-3 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr;
+  gap: 12px;
+  width: min(44vw, 390px);
+  height: min(16vh, 130px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  z-index: 3;
+}
+.lab-warp-overlay.is-stage-3 .lab-stage-3 {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.lab-warp-overlay.is-stage-9 .lab-stage-3,
+.lab-warp-overlay.is-stage-27 .lab-stage-3 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.42);
+}
+
+/* Stage 2: 9 blocks (3x3) */
+.lab-stage-9 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: min(74vw, 760px);
+  height: min(66vh, 520px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.62);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  z-index: 2;
+}
+.lab-warp-overlay.is-stage-9 .lab-stage-9 {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.lab-warp-overlay.is-stage-27 .lab-stage-9 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.26);
+}
+
+/* Stage 3: 27 blocks (9x3 desktop / 3x9 mobile) filling 100% of viewport */
+.lab-stage-27 {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: none;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+  z-index: 1;
+}
+.lab-warp-block {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #1c1a19;
+  will-change: transform, opacity;
+}
+.lab-warp-block.is-fire {
+  background: #ec491d;
+}
+.lab-warp-block.is-peach {
+  background: #f4cebb;
+}
+.lab-stage-27 .lab-warp-block {
+  box-shadow: inset 0 0 0 0.5px rgba(244, 206, 187, 0.09);
+  transform: scale(0.18);
+  opacity: 0;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    opacity 0.22s ease var(--d, 0ms);
+}
+.lab-stage-27 .lab-warp-block.is-fire {
+  box-shadow: inset 0 0 0 0.5px rgba(249, 249, 246, 0.14);
+}
+.lab-warp-overlay.is-stage-27 .lab-stage-27 .lab-warp-block {
+  transform: scale(1.015);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .lab-stage-3 {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    width: min(44vw, 170px);
+    height: min(38vh, 270px);
+  }
+  .lab-stage-9 {
+    width: 82vw;
+    height: 62vh;
+  }
+  .lab-stage-27 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raf-ring-left,
+  .raf-ring-right,
+  .raf-cord,
+  .raf-band-top,
+  .raf-band-bottom,
+  .raf-story-wrap,
+  .raf-split-bar,
+  .raf-story-body,
+  .lab-warp-overlay,
+  .lab-warp-icon,
+  .lab-warp-stage,
+  .lab-stage-27 .lab-warp-block {
+    transition: none !important;
+  }
+}
