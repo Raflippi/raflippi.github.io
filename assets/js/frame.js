@@ -333,7 +333,7 @@
       row.classList.add('is-phase-drop');
     }, 1950));
 
-    /* Beat 4 (2450ms): remaining vertical strap loosens and drops */
+    /* Beat 4 (2450ms): remaining vertical strap slides straight out along its own axis */
     timers.push(setTimeout(function () {
       row.classList.add('is-phase-strap2');
     }, 2450));

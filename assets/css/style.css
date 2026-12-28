@@ -987,7 +987,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row.is-phase-drop .raf-ring-upper,
 .roster-row.is-raf-row.is-phase-strap2 .raf-ring-upper,
 .roster-row.is-raf-row.is-story-open .raf-ring-upper {
-  transform: translate(-8px, -16px) rotate(-6deg);
+  transform: translate(-22px, 0px);
 }
 .roster-row.is-raf-row.is-phase-snap .raf-ring-lower,
 .roster-row.is-raf-row.is-phase-strap1 .raf-ring-lower,
@@ -995,7 +995,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row.is-phase-drop .raf-ring-lower,
 .roster-row.is-raf-row.is-phase-strap2 .raf-ring-lower,
 .roster-row.is-raf-row.is-story-open .raf-ring-lower {
-  transform: translate(8px, 16px) rotate(6deg);
+  transform: translate(22px, 0px);
 }
 
 /* Beat 2 (550–1300ms): Because the ring no longer clamps it, the diagonal strap slips out to the upper-right. */
@@ -1058,19 +1058,19 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   opacity: 0;
 }
 
-/* Beat 4 (2450–3050ms): remaining vertical strap loosens, then drops downward. */
+/* Beat 4 (2450–3050ms): remaining vertical strap slides straight out along its own axis,
+   the same smooth one-direction pull as the diagonal strap. No tilt, no gravity drop. */
 .raf-axis-fall {
-  transform-box: view-box;
-  transform-origin: 1200px 150px;
-  transform: translateY(0px) rotate(0deg);
+  transform: translate(0px, 0px);
   opacity: 1;
-  transition: transform 0.56s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.24s ease 0.32s;
-  will-change: transform, opacity;
+  transition: transform 0.56s cubic-bezier(0.32, 0.04, 0.22, 1);
+  will-change: transform;
 }
 .roster-row.is-raf-row.is-phase-strap2 .raf-axis-fall,
 .roster-row.is-raf-row.is-story-open .raf-axis-fall {
-  transform: translate(10px, 340px) rotate(7deg);
-  opacity: 0;
+  /* Axis leans about 36px right over 289px down; slide along that line until clipped out. */
+  transform: translate(45px, 360px);
+  opacity: 1;
 }
 
 /* Beat 5 (3050ms+): both straps are off, so the yellow and grey panels open. */
