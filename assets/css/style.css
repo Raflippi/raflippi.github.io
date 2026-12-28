@@ -1089,7 +1089,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row.is-phase-strap2 .raf-axis-fall,
 .roster-row.is-raf-row.is-story-open .raf-axis-fall {
   /* Axis leans about 36px right over 289px down; slide along that line until clipped out. */
-  transform: translate(45px, 360px);
+  transform: translate(-45px, -360px);
   opacity: 1;
 }
 
