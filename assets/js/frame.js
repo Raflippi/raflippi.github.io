@@ -286,7 +286,7 @@
   }
 })();
 
-/* Raf Lippi 문양 클릭 연출: 고리 분해 -> 줄 풀림 -> 위아래 색면 분리 -> 소개 글 전개 */
+/* Raf Lippi 문양 클릭 연출: 긴 대각 줄 빠짐(겹기) -> 수직 축 재연결 -> 고리 뚝 떨어짐 -> 위아래 색면 분리 및 소개글 */
 (function () {
   var row = document.querySelector('.roster-row.is-raf-row');
   var btn = row && row.querySelector('.raf-emblem-btn');
@@ -294,34 +294,82 @@
   var closeBtn = row && row.querySelector('.raf-story-close');
   if (!row || !btn || !story) return;
 
-  var setStoryOpen = function (open) {
-    row.classList.toggle('is-story-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Raf Lippi 문양 닫기' : 'Raf Lippi 문양 열기');
-    story.setAttribute('aria-hidden', open ? 'false' : 'true');
+  var timers = [];
+  var isOpen = false;
+
+  var clearTimers = function () {
+    while (timers.length) clearTimeout(timers.pop());
+  };
+
+  var openStory = function () {
+    clearTimers();
+    isOpen = true;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'Raf Lippi 문양 닫기');
+    story.setAttribute('aria-hidden', 'false');
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      row.classList.add('is-phase-pull', 'is-phase-drop', 'is-story-open');
+      return;
+    }
+
+    /* Phase 1 (0ms): Long diagonal cord pulls out to upper-right */
+    row.classList.add('is-phase-pull');
+
+    /* Phase 2 (500ms): Cord clears frame -> vertical axis reconnects (재연결) & thin frame drops downward (고리가 뚝 떨어짐) */
+    timers.push(setTimeout(function () {
+      row.classList.add('is-phase-drop');
+    }, 500));
+
+    /* Phase 3 (760ms): Yellow top & grey bottom split apart vertically + story reveals */
+    timers.push(setTimeout(function () {
+      row.classList.add('is-story-open');
+    }, 760));
+  };
+
+  var closeStory = function () {
+    clearTimers();
+    isOpen = false;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Raf Lippi 문양 열기');
+    story.setAttribute('aria-hidden', 'true');
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      row.classList.remove('is-story-open', 'is-phase-drop', 'is-phase-pull');
+      return;
+    }
+
+    row.classList.remove('is-story-open');
+    timers.push(setTimeout(function () {
+      row.classList.remove('is-phase-drop');
+    }, 240));
+    timers.push(setTimeout(function () {
+      row.classList.remove('is-phase-pull');
+    }, 460));
   };
 
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
-    setStoryOpen(!row.classList.contains('is-story-open'));
+    if (isOpen) closeStory();
+    else openStory();
   });
 
   if (closeBtn) {
     closeBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setStoryOpen(false);
+      closeStory();
       btn.focus();
     });
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && row.classList.contains('is-story-open')) {
-      setStoryOpen(false);
-    }
+    if (e.key === 'Escape' && isOpen) closeStory();
   });
 })();
 
-/* 연구소 줄: RAFLIPPI LAB 연결 및 3 -> 9 -> 27 블록 확장 전환 연출 */
+/* 연구소 줄: RAFLIPPI LAB 연결 및 3블록 -> 흑/적 체크보드 확장 -> 한 블록으로 축소 반복 프랙탈 전환 */
 (function () {
   var triggers = Array.prototype.slice.call(
     document.querySelectorAll('a.lab-link[data-lab-url], a.lab-emblem-trigger[data-lab-url]')
@@ -344,12 +392,44 @@
   var state = sec && sec.querySelector('.lab-state');
   if (state) state.hidden = true;
 
+  var activeTimers = [];
+  var clearActiveTimers = function () {
+    while (activeTimers.length) clearTimeout(activeTimers.pop());
+  };
+
   var cleanupOverlay = function () {
+    clearActiveTimers();
     var existing = document.getElementById('lab-warp-overlay');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
   };
 
   window.addEventListener('pageshow', cleanupOverlay);
+
+  var buildCheckerLayer = function (className, skipCenterTriad, delayStepMs) {
+    var layer = document.createElement('div');
+    layer.className = 'lab-checker-layer ' + className;
+    var isMobile = window.innerWidth <= 768;
+    var cols = isMobile ? 5 : 9;
+    var rows = isMobile ? 9 : 5;
+    var cx = (cols - 1) / 2;
+    var cy = (rows - 1) / 2;
+
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var tile = document.createElement('span');
+        var dx = Math.abs(c - cx);
+        var dy = Math.abs(r - cy);
+        var isRed = ((Math.round(dx) + Math.round(dy)) % 2) === 0;
+        var dist = dx + dy;
+        var isTriadCell = (r === cy && dx <= 1);
+        tile.className = 'lab-checker-tile ' + (isRed ? 'is-red' : 'is-black') + (skipCenterTriad && isTriadCell ? ' is-instant' : '');
+        var delay = skipCenterTriad && isTriadCell ? 0 : Math.round(Math.max(0, dist - (skipCenterTriad ? 1 : 0)) * delayStepMs);
+        tile.style.setProperty('--d', delay + 'ms');
+        layer.appendChild(tile);
+      }
+    }
+    return layer;
+  };
 
   var launchTransition = function (targetUrl, originX, originY) {
     cleanupOverlay();
@@ -364,67 +444,73 @@
     overlay.id = 'lab-warp-overlay';
     overlay.className = 'lab-warp-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.style.setProperty('--ox', Math.round(originX) + 'px');
-    overlay.style.setProperty('--oy', Math.round(originY) + 'px');
 
-    var icon = document.createElement('div');
-    icon.className = 'lab-warp-icon';
-    icon.innerHTML =
-      '<svg viewBox="0 0 40 38" width="64" height="60" aria-hidden="true">' +
-      '<path d="M0 10L20 0L40 10L20 20Z M0 24L20 34L40 24V28L20 38L0 28Z" fill="#1c1a19"/>' +
-      '<path d="M0 15L20 25L40 15V20L20 30L0 20Z" fill="#ec491d"/>' +
-      '</svg>';
-    overlay.appendChild(icon);
+    var dx0 = Math.round(originX - window.innerWidth / 2);
+    var dy0 = Math.round(originY - window.innerHeight / 2);
+    overlay.style.setProperty('--dx0', dx0 + 'px');
+    overlay.style.setProperty('--dy0', dy0 + 'px');
 
-    /* Stage 1: 3 blocks */
-    var s3 = document.createElement('div');
-    s3.className = 'lab-warp-stage lab-stage-3';
-    ['', 'is-fire', 'is-peach'].forEach(function (cls) {
-      var b = document.createElement('span');
-      b.className = 'lab-warp-block' + (cls ? ' ' + cls : '');
-      s3.appendChild(b);
+    /* Stage 1 & 2: 3 pieces [ BLACK ] [ RED-ORANGE ] [ BLACK ] */
+    var triad = document.createElement('div');
+    triad.className = 'lab-triad';
+    [
+      'lab-triad-piece is-left',
+      'lab-triad-piece is-center is-red',
+      'lab-triad-piece is-right'
+    ].forEach(function (cls) {
+      var p = document.createElement('span');
+      p.className = cls;
+      triad.appendChild(p);
     });
-    overlay.appendChild(s3);
+    overlay.appendChild(triad);
 
-    /* Stage 2: 9 blocks (3x3) */
-    var s9 = document.createElement('div');
-    s9.className = 'lab-warp-stage lab-stage-9';
-    for (var j = 0; j < 9; j++) {
-      var b9 = document.createElement('span');
-      var cls9 = j === 4 ? ' is-fire' : (j % 2 === 1 ? ' is-peach' : '');
-      b9.className = 'lab-warp-block' + cls9;
-      s9.appendChild(b9);
-    }
-    overlay.appendChild(s9);
+    /* Stage 3: Primary alternating BLACK / RED-ORANGE checkerboard */
+    var primaryLayer = buildCheckerLayer('is-primary', true, 54);
+    overlay.appendChild(primaryLayer);
 
-    /* Stage 3: 27 blocks (9x3 desktop / 3x9 mobile) filling 100% of viewport */
-    var s27 = document.createElement('div');
-    s27.className = 'lab-warp-stage lab-stage-27';
-    var isMobile = window.innerWidth <= 768;
-    var cols = isMobile ? 3 : 9;
-    var rows = isMobile ? 9 : 3;
-    var cx = (cols - 1) / 2;
-    var cy = (rows - 1) / 2;
-    for (var k = 0; k < 27; k++) {
-      var b27 = document.createElement('span');
-      var col = k % cols;
-      var row = Math.floor(k / cols);
-      var dist = Math.hypot(col - cx, row - cy);
-      var isCore = isMobile ? (col === 1 && row >= 3 && row <= 5) : (row === 1 && col >= 3 && col <= 5);
-      b27.className = 'lab-warp-block' + (isCore ? ' is-fire' : '');
-      b27.style.setProperty('--d', Math.round(dist * 34) + 'ms');
-      s27.appendChild(b27);
-    }
-    overlay.appendChild(s27);
+    /* Stage 4: Outer checkerboard that radiates out while primary shrinks into 1 center block */
+    var outerLayer = buildCheckerLayer('is-outer', false, 44);
+    overlay.appendChild(outerLayer);
 
     document.body.appendChild(overlay);
 
+    var runFractalCycle = function () {
+      overlay.classList.add('is-stage-fractal');
+      primaryLayer.classList.add('is-shrinking');
+      activeTimers.push(setTimeout(function () {
+        outerLayer.classList.add('is-filled');
+      }, 60));
+    };
+
     requestAnimationFrame(function () {
+      /* 0ms: Fade in clean paper backdrop & stacked 3 layers */
       overlay.classList.add('is-active');
-      setTimeout(function () { overlay.classList.add('is-stage-3'); }, 140);
-      setTimeout(function () { overlay.classList.add('is-stage-9'); }, 380);
-      setTimeout(function () { overlay.classList.add('is-stage-27'); }, 640);
-      setTimeout(function () { window.location.href = targetUrl; }, 1000);
+
+      /* 80ms (Stage 1): 3 isometric layers peel apart into 3 diamonds */
+      activeTimers.push(setTimeout(function () {
+        overlay.classList.add('is-stage-peel');
+      }, 80));
+
+      /* 260ms (Stage 2): Snap into crisp horizontal [ BLACK ] [ RED-ORANGE ] [ BLACK ] triad */
+      activeTimers.push(setTimeout(function () {
+        overlay.classList.add('is-stage-triad');
+      }, 260));
+
+      /* 480ms (Stage 3): Alternating BLACK / RED-ORANGE checkerboard radiates outward to fill viewport */
+      activeTimers.push(setTimeout(function () {
+        overlay.classList.add('is-stage-checker');
+        primaryLayer.classList.add('is-filled');
+      }, 480));
+
+      /* 960ms (Stage 4): Full-screen checkerboard shrinks into 1 single center block while new outer checkerboard radiates out! */
+      activeTimers.push(setTimeout(function () {
+        runFractalCycle();
+      }, 960));
+
+      /* 1540ms: Navigate seamlessly into RAFLIPPI LAB's matching checkerboard entry curtain */
+      activeTimers.push(setTimeout(function () {
+        window.location.href = targetUrl;
+      }, 1540));
     });
   };
 
