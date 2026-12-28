@@ -4,7 +4,94 @@
     <div class="g6 foot-grid">
       <p class="rail-note">© {{ site.time | date: "%Y" }} Raflippi</p>
       <p class="foot-note">GitHub Pages로 운영하는 기록입니다.</p>
-      <p class="foot-version" title="홈페이지 버전">v{{ site.version }}</p>
+      <p class="foot-version" title="홈페이지 버전"><span class="foot-visits" id="foot-visits" hidden></span>v{{ site.version }}</p>
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var slot = document.getElementById('foot-visits');
+  if (!slot || !window.fetch) return;
+  var API = 'https://corkboard.apps.grok.bot/api/visits';
+  var SITE = 'home';
+  var ID_KEY = 'raflippi_visitor_id';
+  var SESSION_KEY = 'raflippi_visit_counted_' + SITE;
+
+  function store(kind) {
+    try { return window[kind]; } catch (e) { return null; }
+  }
+  function get(s, k) {
+    try { return s ? s.getItem(k) : null; } catch (e) { return null; }
+  }
+  function set(s, k, v) {
+    try { if (s) s.setItem(k, v); } catch (e) {}
+  }
+  function uuid() {
+    try {
+      if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    } catch (e) {}
+    var b = new Uint8Array(16), i;
+    try {
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+      else for (i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    } catch (e) {
+      for (i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    }
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (i = 0; i < 16; i++) h.push((b[i] + 0x100).toString(16).slice(1));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10, 16).join('');
+  }
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+  function part(o) { return o && typeof o === 'object' && num(o.uniqueVisitors); }
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function text(d) {
+    if (!d || typeof d !== 'object') return '';
+    if (part(d.total) && part(d.home) && part(d.lab)) {
+      return '누적 접속 · 전체 ' + fmt(d.total.uniqueVisitors) + '명 (사무소 ' + fmt(d.home.uniqueVisitors) + ' · 연구소 ' + fmt(d.lab.uniqueVisitors) + ')';
+    }
+    if (num(d.uniqueVisitors)) return '누적 접속 · 전체 ' + fmt(d.uniqueVisitors) + '명';
+    return '';
+  }
+  function read(res) {
+    if (!res || !res.ok) return null;
+    var ct = res.headers.get('content-type') || '';
+    if (ct.toLowerCase().indexOf('application/json') === -1) return null;
+    return res.json().then(function (d) { return text(d) ? d : null; }, function () { return null; });
+  }
+  function render(d) {
+    var t = d ? text(d) : '';
+    if (!t) return;
+    slot.textContent = t;
+    slot.hidden = false;
+  }
+
+  try {
+    var local = store('localStorage');
+    var session = store('sessionStorage');
+    var counted = get(session, SESSION_KEY) === '1';
+    var req;
+    if (!counted) {
+      var id = get(local, ID_KEY);
+      if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {
+        id = uuid();
+        set(local, ID_KEY, id);
+      }
+      req = fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorId: id, site: SITE }),
+        credentials: 'omit',
+        cache: 'no-store'
+      }).then(read).then(function (d) {
+        if (d) set(session, SESSION_KEY, '1');
+        return d;
+      });
+    } else {
+      req = fetch(API, { method: 'GET', credentials: 'omit', cache: 'no-store' }).then(read);
+    }
+    req.then(render, function () {});
+  } catch (e) {}
+})();
+</script>
