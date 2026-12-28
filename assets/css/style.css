@@ -1338,9 +1338,40 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 }
 
 /* Stage 4: Entire full-screen checkerboard smoothly shrinks into ONE single center block! */
-.lab-checker-layer.is-shrinking {
-  transition: transform 0.72s cubic-bezier(0.32, 0.04, 0.2, 1);
-  transform: scale(calc(1 / 9), calc(1 / 5));
+.lab-checker-layer.is-dot {
+  transition: transform 0.78s cubic-bezier(0.4, 0.0, 0.2, 1), opacity 0.18s ease 0.7s;
+  transform: scale(var(--dot-sx, 0.08), var(--dot-sy, 0.07));
+}
+.lab-checker-tile.is-red {
+  background: var(--shade, #ec491d);
+}
+.lab-blend-dot {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #9b2c11;
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+.lab-blend-dot.is-on { opacity: 1; }
+.lab-checker-layer.is-seed .lab-checker-tile {
+  transform: scale(0.01);
+  opacity: 0;
+  transition: none;
+}
+.lab-checker-layer.is-seed .lab-checker-tile.is-center {
+  transform: scale(0.12);
+  opacity: 1;
+}
+.lab-checker-layer.is-sides .lab-checker-tile.is-side {
+  transform: scale(1);
+  opacity: 1;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
 }
 
 @media (max-width: 768px) {
@@ -1356,9 +1387,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
     gap: 6px;
     padding: 6px;
   }
-  .lab-checker-layer.is-shrinking {
-    transform: scale(calc(1 / 5), calc(1 / 9));
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1367,7 +1396,8 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .raf-ring-lower,
   .raf-frame-drop,
   .raf-axis-bridge,
-  .raf-axis-lift,
+  .raf-axis-fall,
+  .raf-frame-hover,
   .raf-band-top,
   .raf-band-bottom,
   .raf-story-wrap,

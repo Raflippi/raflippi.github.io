@@ -384,7 +384,7 @@
   });
 })();
 
-/* 연구소 줄: RAFLIPPI LAB 연결 및 여유로운 템포의 4단계(아이콘 분리 -> 3블록 -> 체크보드 -> 프랙탈 축소) 전환 */
+/* 연구소 줄: 아이콘 분리 -> 3블록 -> 첫 체크보드. 로딩이 빠르면 첫 채움에서 이동, 느리면 도트급 압축과 어두워지는 반복 */
 (function () {
   var triggers = Array.prototype.slice.call(
     document.querySelectorAll('a.lab-link[data-lab-url], a.lab-emblem-trigger[data-lab-url]')
@@ -420,9 +420,12 @@
 
   window.addEventListener('pageshow', cleanupOverlay);
 
-  var buildCheckerLayer = function (className, skipCenterTriad, delayStepMs) {
+  var SHADES = ['#ec491d', '#9b2c11', '#4d1508', '#1f0803', '#0a0a0c'];
+
+  var buildCheckerLayer = function (className, skipCenterTriad, delayStepMs, shade) {
     var layer = document.createElement('div');
     layer.className = 'lab-checker-layer ' + className;
+    layer.style.setProperty('--shade', shade || SHADES[0]);
     var isMobile = window.innerWidth <= 768;
     var cols = isMobile ? 5 : 9;
     var rows = isMobile ? 9 : 5;
@@ -437,13 +440,29 @@
         var isRed = ((Math.round(dx) + Math.round(dy)) % 2) === 0;
         var dist = dx + dy;
         var isTriadCell = (r === cy && dx <= 1);
-        tile.className = 'lab-checker-tile ' + (isRed ? 'is-red' : 'is-black') + (skipCenterTriad && isTriadCell ? ' is-instant' : '');
+        var isSideSeed = (r === cy && dx === 1);
+        tile.className = 'lab-checker-tile ' + (isRed ? 'is-red' : 'is-black') +
+          (skipCenterTriad && isTriadCell ? ' is-instant' : '') +
+          (isSideSeed ? ' is-side' : '') +
+          (r === cy && c === cx ? ' is-center' : '');
         var delay = skipCenterTriad && isTriadCell ? 0 : Math.round(Math.max(0, dist - (skipCenterTriad ? 1 : 0)) * delayStepMs);
         tile.style.setProperty('--d', delay + 'ms');
         layer.appendChild(tile);
       }
     }
     return layer;
+  };
+
+  var dotScale = function () {
+    var isMobile = window.innerWidth <= 768;
+    var cols = isMobile ? 5 : 9;
+    var rows = isMobile ? 9 : 5;
+    var gap = isMobile ? 6 : 8;
+    var pad = isMobile ? 6 : 8;
+    var tileW = (window.innerWidth - pad * 2 - gap * (cols - 1)) / cols;
+    var tileH = (window.innerHeight - pad * 2 - gap * (rows - 1)) / rows;
+    var dot = 12;
+    return { sx: dot / Math.max(tileW, 1), sy: dot / Math.max(tileH, 1) };
   };
 
   var launchTransition = function (targetUrl, originX, originY) {
@@ -455,6 +474,13 @@
       return;
     }
 
+    var forceLoop = /(?:^|[?&])labloop=1(?:&|$)/.test(location.search);
+    var ready = false;
+    var navigated = false;
+    fetch(targetUrl, { credentials: 'same-origin', cache: 'force-cache' }).then(function (res) {
+      if (res && res.ok) ready = true;
+    }).catch(function () {});
+
     var overlay = document.createElement('div');
     overlay.id = 'lab-warp-overlay';
     overlay.className = 'lab-warp-overlay';
@@ -464,6 +490,9 @@
     var dy0 = Math.round(originY - window.innerHeight / 2);
     overlay.style.setProperty('--dx0', dx0 + 'px');
     overlay.style.setProperty('--dy0', dy0 + 'px');
+    var ds = dotScale();
+    overlay.style.setProperty('--dot-sx', ds.sx.toFixed(4));
+    overlay.style.setProperty('--dot-sy', ds.sy.toFixed(4));
 
     var triad = document.createElement('div');
     triad.className = 'lab-triad';
@@ -478,48 +507,91 @@
     });
     overlay.appendChild(triad);
 
-    /* Unhurried ring stagger: 115ms per ring for primary, 82ms per ring for outer fractal layer */
-    var primaryLayer = buildCheckerLayer('is-primary', true, 115);
+    var primaryLayer = buildCheckerLayer('is-primary', true, 115, SHADES[0]);
     overlay.appendChild(primaryLayer);
 
-    var outerLayer = buildCheckerLayer('is-outer', false, 82);
-    overlay.appendChild(outerLayer);
+    var blendDot = document.createElement('span');
+    blendDot.className = 'lab-blend-dot';
+    overlay.appendChild(blendDot);
 
     document.body.appendChild(overlay);
 
+    var go = function (shadeIndex) {
+      if (navigated) return;
+      navigated = true;
+      var url = targetUrl;
+      if (shadeIndex > 0) url += (url.indexOf('?') === -1 ? '?' : '&') + 'shade=' + shadeIndex;
+      window.location.href = url;
+    };
+
+    var cycle = 0;
+    var currentLayer = primaryLayer;
+
+    var runCompressLoop = function () {
+      cycle += 1;
+      var shadeIndex = Math.min(cycle, SHADES.length - 1);
+      var nextShade = SHADES[shadeIndex];
+      blendDot.style.background = nextShade;
+      overlay.classList.add('is-stage-fractal');
+      currentLayer.classList.remove('is-filled');
+      currentLayer.classList.add('is-dot');
+
+      activeTimers.push(setTimeout(function () {
+        blendDot.classList.add('is-on');
+        currentLayer.style.opacity = '0';
+      }, 760));
+
+      activeTimers.push(setTimeout(function () {
+        var next = buildCheckerLayer('is-outer', false, 90, nextShade);
+        next.classList.add('is-seed');
+        overlay.appendChild(next);
+        requestAnimationFrame(function () {
+          next.classList.add('is-sides');
+        });
+
+        activeTimers.push(setTimeout(function () {
+          next.classList.remove('is-seed', 'is-sides');
+          next.classList.add('is-filled');
+          blendDot.classList.remove('is-on');
+        }, 420));
+
+        activeTimers.push(setTimeout(function () {
+          if (currentLayer && currentLayer.parentNode) currentLayer.parentNode.removeChild(currentLayer);
+          currentLayer = next;
+          var darkEnough = shadeIndex >= SHADES.length - 1;
+          if ((ready && !forceLoop) || darkEnough || cycle >= 4) {
+            go(shadeIndex);
+          } else {
+            runCompressLoop();
+          }
+        }, 1500));
+      }, 980));
+    };
+
     requestAnimationFrame(function () {
-      /* 0ms: Paper backdrop fades in & 3-layer stacked isometric icon glides to center */
       overlay.classList.add('is-active', 'is-stage-icon');
 
-      /* 320ms (Stage 1): 3 stacked isometric layers peel apart slowly left / center / right */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-peel');
       }, 320));
 
-      /* 780ms (Stage 2): Flatten into crisp [ BLACK ] [ RED-ORANGE ] [ BLACK ] triad and hold cleanly */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-triad');
       }, 780));
 
-      /* 1360ms (Stage 3): Calmly radiate alternating BLACK / RED-ORANGE checkerboard outward */
       activeTimers.push(setTimeout(function () {
         overlay.classList.add('is-stage-checker');
         primaryLayer.classList.add('is-filled');
       }, 1360));
 
-      /* 2320ms (Stage 4): Full checkerboard smoothly shrinks into 1 center block while new outer checkerboard fills around it */
+      /* First full checkerboard is complete around 2320ms. */
       activeTimers.push(setTimeout(function () {
-        overlay.classList.add('is-stage-fractal');
-        primaryLayer.classList.add('is-shrinking');
-        activeTimers.push(setTimeout(function () {
-          outerLayer.classList.add('is-filled');
-        }, 90));
-      }, 2320));
-
-      /* 3220ms: Navigate smoothly into RAFLIPPI LAB's matching checkerboard entry curtain */
-      activeTimers.push(setTimeout(function () {
-        window.location.href = targetUrl;
-      }, 3220));
+        if (ready && !forceLoop) {
+          go(0);
+        } else {
+          runCompressLoop();
+        }
+      }, 2480));
     });
   };
 
