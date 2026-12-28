@@ -1,7 +1,9 @@
 # 구성원입니다. 맨 위 칸은 소개 자리가 있습니다. 소개가 비어 있으면 화면에는 자리를 비우지 않습니다.
 # 아래 이름은 members에 적습니다. 이름은 모두 같은 줄에서 시작하며, 아래 단으로 갈수록 작아집니다. 커서를 올리거나 누르면 펼쳐집니다.
 # emblem은 선택입니다. 경로와 원본 픽셀 크기를 적으면 이름 옆에 휘장처럼 펼쳐집니다. 없으면 자리를 비우지 않습니다.
+# reading은 이름 옆에 붙는 한글 읽기입니다.
 - name: Raf Lippi
+  reading: 라프리피
   emblem: /assets/img/emblems/raf-lippi.webp
   emblem_width: 2400
   emblem_height: 300
@@ -9,37 +11,45 @@
   bio:
   members:
     - name: KAN
+      reading: 칸
       emblem: /assets/img/emblems/kan.webp
       emblem_width: 2400
       emblem_height: 300
       members:
         - name: VÆZ
+          reading: 베즈
           emblem: /assets/img/emblems/vaez.webp
           emblem_width: 2400
           emblem_height: 300
         - name: SIN
+          reading: 신
           emblem: /assets/img/emblems/sin.webp
           emblem_width: 2400
           emblem_height: 300
         - name: KAN-RU
+          reading: 칸루
           emblem: /assets/img/emblems/kan-ru.webp
           emblem_width: 800
           emblem_height: 200
         - name: HARU
+          reading: 하루
           emblem: /assets/img/emblems/haru.webp
           emblem_width: 2400
           emblem_height: 300
           members:
             - name: つち
+              reading: 츠치
               lang: ja
               emblem: /assets/img/emblems/tsuchi.webp
               emblem_width: 2400
               emblem_height: 300
             - name: 景
+              reading: 케이
               emblem: /assets/img/emblems/jing.webp
               emblem_width: 2400
               emblem_height: 300
             - name: ◐影
+              reading: 카게
               emblem: /assets/img/emblems/ying.webp
               emblem_width: 2400
               emblem_height: 300

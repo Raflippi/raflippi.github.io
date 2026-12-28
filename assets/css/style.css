@@ -1410,3 +1410,21 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
     transition: none !important;
   }
 }
+
+/* 구성원 이름 옆 한글 읽기 */
+.person-reading {
+  display: inline-block;
+  margin-left: 0.55em;
+  font-family: var(--serif);
+  font-size: 0.52em;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  vertical-align: 0.18em;
+  white-space: nowrap;
+}
+.people-label .person-reading {
+  font-size: 0.72em;
+  vertical-align: 0.08em;
+}
