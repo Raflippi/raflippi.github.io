@@ -44,12 +44,12 @@
               emblem_width: 2400
               emblem_height: 300
             - name: 景
-              reading: 케이
+              reading: 징
               emblem: /assets/img/emblems/jing.webp
               emblem_width: 2400
               emblem_height: 300
             - name: ◐影
-              reading: 카게
+              reading: 영
               emblem: /assets/img/emblems/ying.webp
               emblem_width: 2400
               emblem_height: 300
