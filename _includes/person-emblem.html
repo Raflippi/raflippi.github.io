@@ -5,7 +5,7 @@
     <svg class="raf-emblem-svg" viewBox="0 0 2400 300" preserveAspectRatio="none" width="2400" height="300" aria-hidden="true">
       <defs>
         <clipPath id="raf-banner-clip">
-          <rect x="0" y="0" width="2400" height="300"/>
+          <rect x="0" y="-20" width="2400" height="340"/>
         </clipPath>
       </defs>
       <!-- Layer 1: Golden yellow top & cool grey bottom bands -->
@@ -16,9 +16,9 @@
         <rect x="0" y="150" width="2400" height="150" fill="#bebebc"/>
       </g>
 
-      <!-- Layer 2: Second strap (vertical black line) - reconnects then slides STRAIGHT UPWARD out of the top -->
+      <!-- Layer 2: Remaining vertical black strap. Stays while the ring snaps and the diagonal strap leaves, then loosens and drops downward. -->
       <g clip-path="url(#raf-banner-clip)">
-        <g class="raf-axis-lift">
+        <g class="raf-axis-fall">
           <g class="raf-axis" fill="none" stroke="#121212" stroke-width="18" stroke-linecap="butt">
             <line class="raf-axis-top" x1="1182" y1="0" x2="1196.5" y2="122"/>
             <line class="raf-axis-bottom" x1="1203.5" y1="178" x2="1218" y2="300"/>
@@ -27,23 +27,25 @@
         </g>
       </g>
 
-      <!-- Layer 3: Thin rectangular ring (얇은 틀) split at the cut seam so Beat 1 visibly cuts it, Beat 2 drops it straight down -->
+      <!-- Layer 3: Thin rectangular ring, split at the cut seam. Snaps open first, hovers, then drops. -->
       <g class="raf-frame-drop">
-        <g transform="translate(1200 150) rotate(-7)" fill="none" stroke-linecap="square">
-          <g class="raf-ring-upper">
-            <path d="M-24 -64 H-66 V-4" stroke="#121212" stroke-width="18"/>
-            <path d="M24 -64 H66 V-4" stroke="#121212" stroke-width="18"/>
-            <path d="M-24 -64 H-66 V-4 M24 -64 H66 V-4" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
-          </g>
-          <g class="raf-ring-lower">
-            <path d="M-66 4 V64 H-24" stroke="#121212" stroke-width="18"/>
-            <path d="M66 4 V64 H24" stroke="#121212" stroke-width="18"/>
-            <path d="M-66 4 V64 H-24 M66 4 V64 H24" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+        <g class="raf-frame-hover">
+          <g transform="translate(1200 150) rotate(-7)" fill="none" stroke-linecap="square">
+            <g class="raf-ring-upper">
+              <path d="M-24 -64 H-66 V-4" stroke="#121212" stroke-width="18"/>
+              <path d="M24 -64 H66 V-4" stroke="#121212" stroke-width="18"/>
+              <path d="M-24 -64 H-66 V-4 M24 -64 H66 V-4" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+            </g>
+            <g class="raf-ring-lower">
+              <path d="M-66 4 V64 H-24" stroke="#121212" stroke-width="18"/>
+              <path d="M66 4 V64 H24" stroke="#121212" stroke-width="18"/>
+              <path d="M-66 4 V64 H-24 M66 4 V64 H24" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+            </g>
           </g>
         </g>
       </g>
 
-      <!-- Layer 4: First strap (very long diagonal black strap) pulling out to upper-right, slicing the ring -->
+      <!-- Layer 4: First diagonal black strap. Stays in place until the ring has snapped, then slips out to the upper-right. -->
       <g clip-path="url(#raf-banner-clip)">
         <g class="raf-long-cord-group">
           <line class="raf-long-cord" x1="-2200" y1="575" x2="2400" y2="0" stroke="#121212" stroke-width="18" stroke-linecap="butt"/>

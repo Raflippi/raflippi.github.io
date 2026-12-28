@@ -931,7 +931,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   .seq-nav-prev, .seq-nav-index, .seq-nav-next { justify-self: start; text-align: left; }
 }
 
-/* ── Animation 1: Raf Lippi 문양 클릭 연출 (상자 감싸는 두 끈을 풀고 여는 4박자 감성) ── */
+/* ── Animation 1: Raf Lippi 문양 클릭 연출 (고리 끊김 -> 대각 줄 빠짐 -> 공중 부유 후 고리 낙하 -> 남은 선이 풀리며 낙하 -> 상자 열림) ── */
 .person-emblem-slot.is-raf-slot {
   pointer-events: none;
 }
@@ -964,87 +964,117 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row .raf-emblem-btn:hover {
   opacity: 0.88;
 }
-.roster-row.is-raf-row.is-phase-cut .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-snap .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-strap1 .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-hover .raf-emblem-btn,
 .roster-row.is-raf-row.is-phase-drop .raf-emblem-btn,
-.roster-row.is-raf-row.is-phase-lift .raf-emblem-btn,
+.roster-row.is-raf-row.is-phase-strap2 .raf-emblem-btn,
 .roster-row.is-raf-row.is-story-open .raf-emblem-btn {
   opacity: 0.94;
 }
 
-/* Beat 1 (0–550ms): First strap (long diagonal line) pulls upper-right, slicing/unfastening the ring */
-.raf-long-cord-group {
-  transform: translate(0px, 0px);
-  transition: transform 0.56s cubic-bezier(0.32, 0.04, 0.22, 1);
+/* Beat 1 (0–550ms): Ring snaps open on its own. Both black straps stay in place. */
+.raf-ring-upper,
+.raf-ring-lower {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
-.roster-row.is-raf-row.is-phase-cut .raf-long-cord-group,
+.roster-row.is-raf-row.is-phase-snap .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-strap1 .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-hover .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-drop .raf-ring-upper,
+.roster-row.is-raf-row.is-phase-strap2 .raf-ring-upper,
+.roster-row.is-raf-row.is-story-open .raf-ring-upper {
+  transform: translate(-8px, -16px) rotate(-6deg);
+}
+.roster-row.is-raf-row.is-phase-snap .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-strap1 .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-hover .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-drop .raf-ring-lower,
+.roster-row.is-raf-row.is-phase-strap2 .raf-ring-lower,
+.roster-row.is-raf-row.is-story-open .raf-ring-lower {
+  transform: translate(8px, 16px) rotate(6deg);
+}
+
+/* Beat 2 (550–1300ms): Because the ring no longer clamps it, the diagonal strap slips out to the upper-right. */
+.raf-long-cord-group {
+  transform: translate(0px, 0px);
+  transition: transform 0.72s cubic-bezier(0.32, 0.04, 0.22, 1);
+  will-change: transform;
+}
+.roster-row.is-raf-row.is-phase-strap1 .raf-long-cord-group,
+.roster-row.is-raf-row.is-phase-hover .raf-long-cord-group,
 .roster-row.is-raf-row.is-phase-drop .raf-long-cord-group,
-.roster-row.is-raf-row.is-phase-lift .raf-long-cord-group,
+.roster-row.is-raf-row.is-phase-strap2 .raf-long-cord-group,
 .roster-row.is-raf-row.is-story-open .raf-long-cord-group {
   transform: translate(4680px, -585px);
 }
-.raf-ring-upper,
-.raf-ring-lower {
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
-  will-change: transform;
-}
-/* Visible clean cut along the diagonal seam (고리가 베여서 끊김) */
-.roster-row.is-raf-row.is-phase-cut .raf-ring-upper,
-.roster-row.is-raf-row.is-phase-drop .raf-ring-upper,
-.roster-row.is-raf-row.is-phase-lift .raf-ring-upper,
-.roster-row.is-raf-row.is-story-open .raf-ring-upper {
-  transform: translate(-5px, -11px) rotate(-4deg);
-}
-.roster-row.is-raf-row.is-phase-cut .raf-ring-lower,
-.roster-row.is-raf-row.is-phase-drop .raf-ring-lower,
-.roster-row.is-raf-row.is-phase-lift .raf-ring-lower,
-.roster-row.is-raf-row.is-story-open .raf-ring-lower {
-  transform: translate(5px, 11px) rotate(4deg);
-}
 
-/* Beat 2 (550–950ms): Severed ring drops straight downward with gravity (고리가 뚝 떨어짐) */
-.raf-frame-drop {
-  transform: translateY(0px);
-  opacity: 1;
-  transition: transform 0.40s cubic-bezier(0.55, 0.05, 0.9, 0.35), opacity 0.28s ease 0.16s;
-  will-change: transform, opacity;
-}
-.roster-row.is-raf-row.is-phase-drop .raf-frame-drop,
-.roster-row.is-raf-row.is-phase-lift .raf-frame-drop,
-.roster-row.is-raf-row.is-story-open .raf-frame-drop {
-  transform: translateY(235px);
-  opacity: 0;
-}
-
-/* Beat 3 (950–1450ms): Second strap (vertical black line) reconnects & slides STRAIGHT UPWARD out of the top */
+/* Once the diagonal strap is gone, the remaining vertical strap reads as one continuous line. */
 .raf-axis-bridge {
   transform-box: fill-box;
   transform-origin: center;
   transform: scaleY(0);
   opacity: 0;
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.10s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
 }
-.roster-row.is-raf-row.is-phase-lift .raf-axis-bridge,
+.roster-row.is-raf-row.is-phase-hover .raf-axis-bridge,
+.roster-row.is-raf-row.is-phase-drop .raf-axis-bridge,
+.roster-row.is-raf-row.is-phase-strap2 .raf-axis-bridge,
 .roster-row.is-raf-row.is-story-open .raf-axis-bridge {
   transform: scaleY(1);
   opacity: 1;
 }
-.raf-axis-lift {
+
+/* Beat 3 hover (1300–1950ms): severed ring hangs in mid-air with a tiny comic wobble. */
+.raf-frame-hover {
+  transform-origin: 1200px 150px;
+  transform-box: view-box;
+}
+.roster-row.is-raf-row.is-phase-hover .raf-frame-hover {
+  animation: raf-ring-hover 0.64s ease-in-out both;
+}
+@keyframes raf-ring-hover {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  22% { transform: translate(3px, -4px) rotate(1.4deg); }
+  48% { transform: translate(-4px, 2px) rotate(-1.6deg); }
+  74% { transform: translate(3px, -2px) rotate(1.1deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+/* Beat 3 drop (1950–2450ms): gravity takes the severed ring straight down. */
+.raf-frame-drop {
   transform: translateY(0px);
   opacity: 1;
-  transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1) 0.08s, opacity 0.22s ease 0.34s;
+  transition: transform 0.48s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.22s ease 0.28s;
   will-change: transform, opacity;
 }
-.roster-row.is-raf-row.is-phase-lift .raf-axis-lift,
-.roster-row.is-raf-row.is-story-open .raf-axis-lift {
-  transform: translateY(-330px);
+.roster-row.is-raf-row.is-phase-drop .raf-frame-drop,
+.roster-row.is-raf-row.is-phase-strap2 .raf-frame-drop,
+.roster-row.is-raf-row.is-story-open .raf-frame-drop {
+  transform: translateY(250px);
   opacity: 0;
 }
 
-/* Beat 4 (1450ms+): Unwrapped box opens -> yellow top & grey bottom part vertically, revealing HARU's intro */
+/* Beat 4 (2450–3050ms): remaining vertical strap loosens, then drops downward. */
+.raf-axis-fall {
+  transform-box: view-box;
+  transform-origin: 1200px 150px;
+  transform: translateY(0px) rotate(0deg);
+  opacity: 1;
+  transition: transform 0.56s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.24s ease 0.32s;
+  will-change: transform, opacity;
+}
+.roster-row.is-raf-row.is-phase-strap2 .raf-axis-fall,
+.roster-row.is-raf-row.is-story-open .raf-axis-fall {
+  transform: translate(10px, 340px) rotate(7deg);
+  opacity: 0;
+}
+
+/* Beat 5 (3050ms+): both straps are off, so the yellow and grey panels open. */
 .raf-band-top,
 .raf-band-bottom {
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
 }
 .roster-row.is-raf-row.is-story-open .raf-band-top {
   transform: translateY(-92px);
@@ -1060,7 +1090,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   grid-row: 2;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.54s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .roster-row.is-raf-row.is-story-open .raf-story-wrap {
   grid-template-rows: 1fr;

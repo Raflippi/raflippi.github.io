@@ -286,7 +286,7 @@
   }
 })();
 
-/* Raf Lippi 문양 클릭 연출: 상자 감싸는 두 끈 풀기 (대각선 베임 -> 고리 낙하 -> 수직선 위로 빠짐 -> 상자 열림·HARU 소개) */
+/* Raf Lippi 문양 클릭 연출: 고리가 먼저 끊김 -> 대각 검은 줄이 빠져나감 -> 고리가 공중에 머물다 떨어짐 -> 남은 수직 선이 풀리며 떨어짐 -> 상자 열림·HARU 소개 */
 (function () {
   var row = document.querySelector('.roster-row.is-raf-row');
   var btn = row && row.querySelector('.raf-emblem-btn');
@@ -296,6 +296,7 @@
 
   var timers = [];
   var isOpen = false;
+  var phases = ['is-phase-snap', 'is-phase-strap1', 'is-phase-hover', 'is-phase-drop', 'is-phase-strap2', 'is-story-open'];
 
   var clearTimers = function () {
     while (timers.length) clearTimeout(timers.pop());
@@ -310,27 +311,37 @@
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      row.classList.add('is-phase-cut', 'is-phase-drop', 'is-phase-lift', 'is-story-open');
+      phases.forEach(function (c) { row.classList.add(c); });
       return;
     }
 
-    /* Beat 1 (0ms): First strap (diagonal line) pulls upper-right & cuts the thin ring */
-    row.classList.add('is-phase-cut');
+    /* Beat 1 (0ms): ring snaps open; both straps stay */
+    row.classList.add('is-phase-snap');
 
-    /* Beat 2 (550ms): Severed ring drops straight downward */
+    /* Beat 2 (550ms): diagonal strap slips out */
     timers.push(setTimeout(function () {
-      row.classList.add('is-phase-drop');
+      row.classList.add('is-phase-strap1');
     }, 550));
 
-    /* Beat 3 (950ms): Second strap (vertical line) reconnects & slides straight upward */
+    /* Beat 3 hover (1300ms): severed ring hangs in mid-air */
     timers.push(setTimeout(function () {
-      row.classList.add('is-phase-lift');
-    }, 950));
+      row.classList.add('is-phase-hover');
+    }, 1300));
 
-    /* Beat 4 (1450ms): Yellow & grey bands open vertically + HARU's Raf Lippi intro reveals */
+    /* Beat 3 drop (1950ms): ring falls straight down */
+    timers.push(setTimeout(function () {
+      row.classList.add('is-phase-drop');
+    }, 1950));
+
+    /* Beat 4 (2450ms): remaining vertical strap loosens and drops */
+    timers.push(setTimeout(function () {
+      row.classList.add('is-phase-strap2');
+    }, 2450));
+
+    /* Beat 5 (3050ms): box opens, HARU's introduction appears */
     timers.push(setTimeout(function () {
       row.classList.add('is-story-open');
-    }, 1450));
+    }, 3050));
   };
 
   var closeStory = function () {
@@ -342,20 +353,16 @@
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      row.classList.remove('is-story-open', 'is-phase-lift', 'is-phase-drop', 'is-phase-cut');
+      phases.forEach(function (c) { row.classList.remove(c); });
       return;
     }
 
     row.classList.remove('is-story-open');
-    timers.push(setTimeout(function () {
-      row.classList.remove('is-phase-lift');
-    }, 220));
-    timers.push(setTimeout(function () {
-      row.classList.remove('is-phase-drop');
-    }, 460));
-    timers.push(setTimeout(function () {
-      row.classList.remove('is-phase-cut');
-    }, 680));
+    timers.push(setTimeout(function () { row.classList.remove('is-phase-strap2'); }, 220));
+    timers.push(setTimeout(function () { row.classList.remove('is-phase-drop'); }, 420));
+    timers.push(setTimeout(function () { row.classList.remove('is-phase-hover'); }, 600));
+    timers.push(setTimeout(function () { row.classList.remove('is-phase-strap1'); }, 780));
+    timers.push(setTimeout(function () { row.classList.remove('is-phase-snap'); }, 980));
   };
 
   btn.addEventListener('click', function (e) {
