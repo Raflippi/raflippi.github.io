@@ -10,47 +10,63 @@ body_class: is-cork
   <h1 class="cork-sr">코르크판</h1>
   <div class="cork-tools" id="cork-tools">
     <div class="cork-tools-row">
-      <label class="cork-btn cork-file">사진 추가<input type="file" id="cork-add" accept="image/jpeg,image/png,image/webp,image/gif" hidden></label>
-      <button type="button" class="cork-btn" id="cork-link" aria-pressed="false">선 잇기</button>
-      <span class="cork-swatches" id="cork-swatches" aria-label="선 색"></span>
+      <label class="cork-btn cork-file">사진 추가<input type="file" id="cork-add" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></label>
+      <button type="button" class="cork-btn cork-phone-only" id="cork-menu-toggle" aria-expanded="false">메뉴</button>
+      <span class="cork-zoom">
+        <button type="button" class="cork-btn" id="cork-zoom-out" aria-label="축소">-</button>
+        <button type="button" class="cork-btn" id="cork-zoom-fit">전체</button>
+        <button type="button" class="cork-btn" id="cork-zoom-in" aria-label="확대">+</button>
+      </span>
       <button type="button" class="cork-btn" id="cork-undo" disabled>되돌리기</button>
-      <button type="button" class="cork-btn" id="cork-owner-open">주인 모드</button>
-    </div>
-    <div class="cork-tools-row cork-place" id="cork-place" hidden>
-      <span>사진을 끌어 자리를 정한 뒤 올려 주세요.</span>
-      <label>짧은 글 <input type="text" id="cork-caption" maxlength="80" placeholder="없으면 비워 두세요"></label>
-      <button type="button" class="cork-btn" id="cork-post">올리기</button>
-      <button type="button" class="cork-btn" id="cork-cancel">취소</button>
-    </div>
-    <div class="cork-tools-row cork-mine" id="cork-mine" hidden>
-      <button type="button" class="cork-btn" id="cork-delete-mine">내가 올린 것 지우기</button>
+      <span class="cork-more" id="cork-more">
+        <button type="button" class="cork-btn" id="cork-pin-tool" aria-pressed="false">핀</button>
+        <button type="button" class="cork-btn" id="cork-note-tool">쪽지</button>
+        <button type="button" class="cork-btn" id="cork-card-tool">종이</button>
+        <button type="button" class="cork-btn" id="cork-marker-tool" aria-pressed="false">표시</button>
+        <span class="cork-swatches" id="cork-swatches" aria-label="선 색"></span>
+        <button type="button" class="cork-btn" id="cork-key-open">범례</button>
+        <button type="button" class="cork-btn" id="cork-owner-open">주인 모드</button>
+      </span>
     </div>
     <div class="cork-tools-row cork-owner" id="cork-owner-panel" hidden>
       <label>주인 확인 <input type="password" id="cork-owner-secret" autocomplete="off"></label>
       <button type="button" class="cork-btn" id="cork-owner-login">열기</button>
     </div>
     <div class="cork-tools-row cork-owner" id="cork-owner-tools" hidden>
-      <button type="button" class="cork-btn" id="cork-owner-delete">고른 것 지우기</button>
       <button type="button" class="cork-btn" id="cork-pause">새 글 잠시 멈추기</button>
       <button type="button" class="cork-btn" id="cork-owner-close">주인 모드 닫기</button>
-      <span class="cork-note">사진을 끌어 옮길 수 있습니다.</span>
     </div>
-    <p class="cork-note" id="cork-note">사진을 올리고 핀을 선으로 이을 수 있습니다. 올린 내용은 모두에게 보입니다.</p>
     <p class="cork-status" id="cork-status" role="status" aria-live="polite"></p>
+    <button type="button" class="cork-btn" id="cork-owner-quick" hidden>주인 모드</button>
   </div>
-  <div class="cork-view" id="cork-view" tabindex="0" aria-label="코르크판 보기. 좌우 방향키로 이동합니다.">
+  <div class="cork-view" id="cork-view" tabindex="0" aria-label="코르크판 보기. 방향키로 옮기고 더하기와 빼기로 확대합니다.">
     <div class="cork-board" id="cork-board">
       <div class="cork-photos" id="cork-photos"></div>
       <svg class="cork-threads" id="cork-threads" aria-hidden="true"></svg>
+      <svg class="cork-marks" id="cork-marks" aria-hidden="true"></svg>
       <div class="cork-pins" id="cork-pins"></div>
-      <div class="cork-end cork-end-start" aria-hidden="true"></div>
-      <div class="cork-end cork-end-finish" aria-hidden="true"></div>
     </div>
-    <div class="cork-edge cork-edge-left" aria-hidden="true"></div>
-    <div class="cork-edge cork-edge-right" aria-hidden="true"></div>
     <div class="cork-progress" aria-hidden="true"><i id="cork-progress"></i></div>
+    <div class="cork-menu" id="cork-menu" hidden></div>
+    <div class="cork-caption-pop" id="cork-caption-pop" hidden>
+      <label>짧은 글 <input type="text" id="cork-caption" maxlength="80" placeholder="없으면 비워 두세요"></label>
+      <label>날짜 <input type="text" id="cork-date" maxlength="10" placeholder="2026-03-08"></label>
+      <label class="cork-body-label" hidden>글 <textarea id="cork-body" maxlength="400" rows="3"></textarea></label>
+      <p class="cork-note-when" id="cork-note-when" hidden></p>
+    </div>
+    <div class="cork-key" id="cork-key" hidden>
+      <p>실선은 확실함, 점선은 추측입니다.</p>
+      <ul id="cork-key-colors"></ul>
+      <p class="cork-key-note">색의 뜻은 주인이 적기 전에는 정해져 있지 않습니다.</p>
+      <div id="cork-key-edit" hidden></div>
+      <button type="button" class="cork-btn" id="cork-key-close">닫기</button>
+    </div>
+    <div class="cork-minimap" id="cork-minimap" hidden>
+      <button type="button" class="cork-btn cork-minimap-fold" id="cork-minimap-fold">지도 접기</button>
+      <canvas id="cork-minimap-canvas" width="180" height="112" aria-label="작은 지도"></canvas>
+    </div>
   </div>
-  <div class="cork-drop" id="cork-drop" hidden>여기에 놓으면 자리를 정할 수 있습니다</div>
+  <div class="cork-drop" id="cork-drop" hidden>여기에 놓으면 사진이 붙습니다</div>
 </section>
 <dialog class="cork-lightbox" id="cork-lightbox" aria-label="사진 크게 보기">
   <figure>
