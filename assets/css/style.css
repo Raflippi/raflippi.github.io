@@ -975,7 +975,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   opacity: 0.94;
 }
 
-/* Beat 1 (0–550ms): Ring snaps open on its own. Both black straps stay in place. */
+/* Beat 1 (0–550ms): Ring snaps open upward and downward. Both black straps stay in place. */
 .raf-ring-upper,
 .raf-ring-lower {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -987,7 +987,7 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row.is-phase-drop .raf-ring-upper,
 .roster-row.is-raf-row.is-phase-strap2 .raf-ring-upper,
 .roster-row.is-raf-row.is-story-open .raf-ring-upper {
-  transform: translate(-22px, 0px);
+  transform: translate(0px, -42px);
 }
 .roster-row.is-raf-row.is-phase-snap .raf-ring-lower,
 .roster-row.is-raf-row.is-phase-strap1 .raf-ring-lower,
@@ -995,9 +995,29 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
 .roster-row.is-raf-row.is-phase-drop .raf-ring-lower,
 .roster-row.is-raf-row.is-phase-strap2 .raf-ring-lower,
 .roster-row.is-raf-row.is-story-open .raf-ring-lower {
-  transform: translate(22px, 0px);
+  transform: translate(0px, 42px);
 }
 
+
+/* Crossing gaps are only a 2D drawing convention. Once a strap separates, it reads as one unbroken line. */
+.raf-diag-bridge,
+.raf-vert-bridge {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.roster-row.is-raf-row.is-phase-strap1 .raf-diag-bridge,
+.roster-row.is-raf-row.is-phase-hover .raf-diag-bridge,
+.roster-row.is-raf-row.is-phase-drop .raf-diag-bridge,
+.roster-row.is-raf-row.is-phase-strap2 .raf-diag-bridge,
+.roster-row.is-raf-row.is-story-open .raf-diag-bridge {
+  opacity: 1;
+}
+.roster-row.is-raf-row.is-phase-hover .raf-vert-bridge,
+.roster-row.is-raf-row.is-phase-drop .raf-vert-bridge,
+.roster-row.is-raf-row.is-phase-strap2 .raf-vert-bridge,
+.roster-row.is-raf-row.is-story-open .raf-vert-bridge {
+  opacity: 1;
+}
 /* Beat 2 (550–1300ms): Because the ring no longer clamps it, the diagonal strap slips out to the upper-right. */
 .raf-long-cord-group {
   transform: translate(0px, 0px);

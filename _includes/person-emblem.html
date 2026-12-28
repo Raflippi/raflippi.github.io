@@ -7,12 +7,26 @@
         <clipPath id="raf-banner-clip">
           <rect x="0" y="-20" width="2400" height="340"/>
         </clipPath>
+        <!-- Horizontal split of the ring: top half and bottom half, with a 2px overlap so rest has no seam. -->
+        <clipPath id="raf-ring-top">
+          <rect x="0" y="-40" width="2400" height="191"/>
+        </clipPath>
+        <clipPath id="raf-ring-bottom">
+          <rect x="0" y="149" width="2400" height="191"/>
+        </clipPath>
       </defs>
       <g class="raf-band-top">
         <rect x="0" y="0" width="2400" height="150" fill="#f9c308"/>
       </g>
       <g class="raf-band-bottom">
         <rect x="0" y="150" width="2400" height="150" fill="#bebebc"/>
+      </g>
+
+      <!-- Continuous diagonal, hidden at rest so the original crossing gaps stay. Revealed once the strap separates, and kept behind the ring. -->
+      <g clip-path="url(#raf-banner-clip)">
+        <g class="raf-long-cord-group raf-diag-bridge" fill="#121212" stroke="none">
+          <polygon points="0,291 2400,-9 2400,9 0,309"/>
+        </g>
       </g>
 
       <!-- Traced 1:1 from assets/img/emblems/raf-lippi.webp so the resting frame is the original emblem. -->
@@ -23,19 +37,30 @@
           <g transform="translate(0 300) scale(0.1 -0.1)"><path d="M12002 1318 c-68 -9 -73 -12 -69 -32 3 -11
 40 -306 83 -653 l79 -633 93 0 93 0 -7 48 c-3 26 -40 324 -83 662 -72 578 -78
 615 -96 616 -11 1 -53 -3 -93 -8z"/></g>
+                  <polygon class="raf-vert-bridge" points="1172,0 1191,0 1227,300 1208,300"/>
         </g>
       </g>
 
       <g class="raf-frame-drop">
         <g class="raf-frame-hover" fill="#121212" stroke="none">
-          <g class="raf-ring-upper">
+          <g class="raf-ring-upper" clip-path="url(#raf-ring-top)">
             <g transform="translate(0 300) scale(0.1 -0.1)"><path d="M11466 2119 c-120 -15 -220 -30 -222 -32 -4 -4 162
 -1337 168 -1342 5 -5 481 54 487 61 5 5 -16 164 -22 171 -3 3 -72 -4 -154 -15
 -81 -11 -150 -18 -151 -16 -2 1 -32 223 -66 493 -55 433 -61 491 -47 495 9 2
 80 12 158 22 l141 17 -4 31 c-3 17 -8 56 -12 86 -6 49 -10 55 -32 57 -14 0
 -123 -12 -244 -28z"/></g>
+            <g transform="translate(0 300) scale(0.1 -0.1)"><path d="M12335 2228 c-126 -16 -232 -31 -234 -34 -5 -4 15 -164 22 -170 2 -3 71
+4 153 14 82 11 151 18 153 16 2 -2 32 -224 66 -494 61 -486 61 -491 41 -495
+-12 -2 -82 -12 -156 -21 -74 -9 -136 -17 -136 -18 -1 0 3 -40 9 -88 7 -58 15
+-88 23 -88 24 0 477 60 481 64 3 3 -149 1232 -162 1314 -3 17 -11 31 -18 31
+-7 -1 -115 -15 -242 -31z"/></g>
           </g>
-          <g class="raf-ring-lower">
+          <g class="raf-ring-lower" clip-path="url(#raf-ring-bottom)">
+            <g transform="translate(0 300) scale(0.1 -0.1)"><path d="M11466 2119 c-120 -15 -220 -30 -222 -32 -4 -4 162
+-1337 168 -1342 5 -5 481 54 487 61 5 5 -16 164 -22 171 -3 3 -72 -4 -154 -15
+-81 -11 -150 -18 -151 -16 -2 1 -32 223 -66 493 -55 433 -61 491 -47 495 9 2
+80 12 158 22 l141 17 -4 31 c-3 17 -8 56 -12 86 -6 49 -10 55 -32 57 -14 0
+-123 -12 -244 -28z"/></g>
             <g transform="translate(0 300) scale(0.1 -0.1)"><path d="M12335 2228 c-126 -16 -232 -31 -234 -34 -5 -4 15 -164 22 -170 2 -3 71
 4 153 14 82 11 151 18 153 16 2 -2 32 -224 66 -494 61 -486 61 -491 41 -495
 -12 -2 -82 -12 -156 -21 -74 -9 -136 -17 -136 -18 -1 0 3 -40 9 -88 7 -58 15
