@@ -77,7 +77,7 @@ body.is-cork main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction
 .cork-thread { fill: none; stroke-linecap: round; pointer-events: none; }
 .cork-thread-shadow { fill: none; stroke: rgba(40, 20, 6, 0.35); stroke-width: 3.2; stroke-linecap: round; transform: translate(1.5px, 3px); }
 .cork-thread-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: none; }
-.cork.is-edit .cork-thread-hit { pointer-events: stroke; cursor: pointer; }
+.cork.is-owner .cork-photo { cursor: move; }
 .cork-thread-group.is-selected .cork-thread { stroke-dasharray: 7 4; }
 
 /* 가장자리 안내: 커서가 가장자리에 있을 때만 옅게 */
@@ -138,3 +138,16 @@ body.is-cork main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction
 }
 
 [hidden] { display: none !important; }
+
+.site-header { display: flex; align-items: baseline; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.site-mark { margin: 0; font-size: 14px; }
+.site-here { margin: 0; color: var(--muted); font-size: 13px; }
+body.is-cork { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+body.is-cork main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.cork-swatches { display: inline-flex; gap: 6px; align-items: center; }
+.cork-swatch { width: 22px; height: 22px; border: 1px solid var(--line); padding: 0; cursor: pointer; }
+.cork-swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cork-place input[type="text"], .cork-owner input[type="password"] { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); width: 180px; background: #fffdf8; }
+.cork-photo.is-pending { outline: 2px dashed #1f4f8a; outline-offset: 3px; cursor: move; }
+.cork.is-placing .cork-photo.is-pending { cursor: move; }
+.cork-banner { margin: 4px 0 0; color: #7a2e12; font-size: 13px; }
