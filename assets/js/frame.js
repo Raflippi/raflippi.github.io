@@ -608,3 +608,86 @@
     });
   });
 })();
+
+/* 게임 줄: 누른 자리에서 지층 띠가 차례로 쌓여 화면을 덮고 《세계의 마지막 기억》으로 넘어감 */
+(function () {
+  var triggers = Array.prototype.slice.call(
+    document.querySelectorAll('a.game-link[data-game-url], a.game-emblem-trigger[data-game-url]')
+  );
+  if (!triggers.length) return;
+
+  var buildTargetUrl = function (raw) {
+    var base = (raw || '').trim();
+    if (!base) return '';
+    return base + (base.indexOf('?') === -1 ? '?from=office' : '&from=office');
+  };
+
+  triggers.forEach(function (el) {
+    var url = buildTargetUrl(el.getAttribute('data-game-url'));
+    if (url) el.setAttribute('href', url);
+  });
+
+  var BANDS = ['#d6dece', '#c9cdb9', '#d9ccb2', '#bfae90', '#9c8b70', '#6f6353'];
+  var overlay = null;
+  var timers = [];
+  var cleanup = function () {
+    while (timers.length) clearTimeout(timers.pop());
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    overlay = null;
+  };
+  window.addEventListener('pageshow', cleanup);
+
+  var launch = function (targetUrl, originY) {
+    cleanup();
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      window.location.href = targetUrl.replace(/[?&]from=office/, '');
+      return;
+    }
+    try { fetch(targetUrl, { credentials: 'same-origin', cache: 'force-cache' }).catch(function () {}); } catch (e) {}
+
+    overlay = document.createElement('div');
+    overlay.id = 'game-warp-overlay';
+    overlay.className = 'game-warp-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    var h = window.innerHeight || 1;
+    var originBand = Math.max(0, Math.min(5, Math.floor((originY / h) * 6)));
+    for (var k = 0; k < 6; k++) {
+      var b = document.createElement('span');
+      b.className = 'game-warp-band';
+      b.style.setProperty('--k', String(k));
+      b.style.setProperty('--o', String(Math.abs(k - originBand)));
+      b.style.setProperty('--band', BANDS[k]);
+      overlay.appendChild(b);
+    }
+    document.body.appendChild(overlay);
+
+    var navigated = false;
+    var go = function () {
+      if (navigated) return;
+      navigated = true;
+      window.location.href = targetUrl;
+    };
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (overlay) overlay.classList.add('is-active');
+      });
+    });
+    var lastDelay = Math.max(originBand, 5 - originBand) * 110;
+    timers.push(setTimeout(go, lastDelay + 780 + 420));
+    timers.push(setTimeout(go, 4200));
+  };
+
+  triggers.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var targetUrl = el.getAttribute('href');
+      if (!targetUrl) return;
+      e.preventDefault();
+      var rect = el.getBoundingClientRect();
+      var oy = e.clientY || (rect.top + rect.height / 2);
+      launch(targetUrl, oy);
+    });
+  });
+})();

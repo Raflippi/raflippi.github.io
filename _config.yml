@@ -5,7 +5,7 @@ tagline: 기록
 description: 프로젝트·드로잉·작품과 날짜별 글을 남기는 기록
 author: Raflippi
 # 홈페이지 버전 (A.B.CC.DD: 세대 / 새 공간·큰 기능 / 연출·디자인·구성 개선 / 작은 수정)
-version: "1.5.01.01"
+version: "1.6.00.00"
 lang: ko
 timezone: Asia/Seoul
 
