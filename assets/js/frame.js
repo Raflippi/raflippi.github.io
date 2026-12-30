@@ -609,7 +609,7 @@
   });
 })();
 
-/* 게임 줄: 누른 자리에서 지층 띠가 차례로 쌓여 화면을 덮고 《세계의 마지막 기억》으로 넘어감 */
+/* 게임 줄: 누른 자리에서 지층 띠가 차례로 쌓여 화면을 덮고 LORE · 《세계의 마지막 기억》으로 넘어감 */
 (function () {
   var triggers = Array.prototype.slice.call(
     document.querySelectorAll('a.game-link[data-game-url], a.game-emblem-trigger[data-game-url]')

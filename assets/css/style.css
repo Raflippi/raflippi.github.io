@@ -1465,9 +1465,10 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   vertical-align: 0.08em;
 }
 
-/* ── 게임 줄: 연구소 줄과 같은 짜임, 《세계의 마지막 기억》 공개 주소로 이어짐 ── */
+/* ── 게임 줄: 연구소 줄과 같은 짜임, LORE · 《세계의 마지막 기억》 공개 주소로 이어짐 ── */
 .game-sec { padding-top: 0; }
-.game-name .game-link { letter-spacing: 0; }
+.game-name .game-link { letter-spacing: 0; word-break: keep-all; overflow-wrap: break-word; }
+.game-name .game-en { display: block; }
 
 /* 게임 전환: 누른 자리에서 지층 띠가 위아래로 쌓여 화면을 덮은 뒤 게임 페이지로 넘어감 (약 1.9초) */
 .game-warp-overlay {
