@@ -1464,3 +1464,46 @@ h1 { font-family: var(--serif); font-size: 32px; line-height: 40px; }
   font-size: 0.72em;
   vertical-align: 0.08em;
 }
+
+/* ── 게임 줄: 연구소 줄과 같은 짜임, 《세계의 마지막 기억》 공개 주소로 이어짐 ── */
+.game-sec { padding-top: 0; }
+.game-name .game-link { letter-spacing: 0; }
+
+/* 게임 전환: 누른 자리에서 지층 띠가 위아래로 쌓여 화면을 덮은 뒤 게임 페이지로 넘어감 (약 1.9초) */
+.game-warp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+  overflow: hidden;
+}
+.game-warp-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--k) * 100% / 6);
+  height: calc(100% / 6 + 1px);
+  background: var(--band, #d6dece);
+  transform: translateX(var(--from, -101%)) scaleY(0.18);
+  opacity: 0;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  transition-delay: calc(var(--o, 0) * 110ms);
+  will-change: transform, opacity;
+}
+.game-warp-band:nth-child(even) { --from: 101%; }
+.game-warp-overlay.is-active .game-warp-band {
+  transform: translateX(0) scaleY(1);
+  opacity: 1;
+}
+.game-warp-overlay.is-leaving .game-warp-band {
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-warp-overlay,
+  .game-warp-band {
+    transition: none !important;
+  }
+}
